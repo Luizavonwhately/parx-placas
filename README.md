@@ -22,6 +22,18 @@ Os valores vêm da planilha **ParX - Planilha das unidades (site de placas)**, n
 
 A planilha está compartilhada como "qualquer pessoa com o link pode editar". Quem tiver o link cadastra e muda unidades sem pedir acesso, então o link deve circular só dentro da equipe. Se algum valor aparecer errado, confira em Arquivo > Histórico de versões. Não coloque na planilha nada além do que vai nas placas.
 
+## Editar pelo site
+Os campos de valor (preço, horário, altura livre, nome do edifício…) podem ser mudados direto no site.
+- Com a ligação ativa (veja abaixo), o que se digita no site é gravado na planilha em cerca de 1 segundo, e o site lê a planilha de novo a cada 30 segundos. Mudou de um lado, o outro acompanha.
+- O botão **Nova unidade** cria uma linha nova na planilha com os valores que estão na tela.
+- Se a gravação falhar, o campo fica marcado em laranja e o valor vale só naquela tela. O botão **Voltar ao valor da planilha** desfaz.
+
+### Ligar o site à planilha para gravar (uma vez só)
+1. Na planilha: **Extensões > Apps Script**.
+2. Apague o que estiver no editor, cole o conteúdo de `apps-script.gs` e salve.
+3. **Implantar > Nova implantação** > tipo **App da Web**. Executar como: **eu**. Quem pode acessar: **qualquer pessoa**. Implantar e autorizar.
+4. Copie o link que termina em `/exec` e cole em `index.html`, em `window.PARX_SITE = { sheet: "...", write: "COLE AQUI" }`.
+
 ## Trocar a planilha
 Em `index.html`, na linha `window.PARX_SITE = { sheet: "..." }`, o link segue o formato
 `https://docs.google.com/spreadsheets/d/ID_DA_PLANILHA/export?format=csv`.

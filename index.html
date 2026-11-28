@@ -182,7 +182,8 @@ body.site .panel,body.site #ajustes,body.site #share-st,body.site .layers,body.s
 .unitbar .btn-main{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .howto{margin:14px 0 0;padding-left:18px;max-width:72ch;color:var(--fg);display:flex;flex-direction:column;gap:4px}
 .pdfbtn{margin-top:8px;align-self:flex-start}
-body.site [data-price].locked{background:transparent;border-style:dashed;color:var(--muted);cursor:not-allowed;box-shadow:none}
+body.site [data-price].changed{border-color:#C98A2E;box-shadow:inset 3px 0 0 #C98A2E}
+.sheetreset{margin-top:8px;font-size:12px;padding:5px 10px}
 .sheetnote{margin:2px 0 6px;font-size:12px;line-height:1.4;color:var(--muted)}.sheetnote a{color:var(--fg);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .xopt{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;cursor:pointer}.xopt input{width:16px;height:16px;accent-color:var(--fg)}
 .xopts{display:flex;gap:14px;align-items:center;margin:12px 0 4px}
@@ -1659,10 +1660,15 @@ function setUnit(i){UNIT=Math.max(0,Math.min(UNITS.length-1,i));const u=UNITS[UN
 /* só trava o que vem da planilha; nome, cargo e contato da papelaria continuam editáveis */
 const SHEETK=new Set(Object.values(COLS));
 const sheetEdit=()=>{const m=((SITE&&SITE.sheet)||'').match(/spreadsheets\/d\/([\w-]+)/);return m?`https://docs.google.com/spreadsheets/d/${m[1]}/edit`:''};
-function lockFields(){document.querySelectorAll('[data-price]').forEach(o=>{if(!SHEETK.has(o.dataset.price))return;o.readOnly=true;o.tabIndex=-1;o.classList.add('locked');o.title='Este valor vem da planilha da operação. Para mudar, edite a planilha e recarregue o site.'});
+/* campos da planilha: editáveis no site; o que foi mudado aqui fica marcado e pode voltar ao valor da planilha */
+const sheetVal=k=>{const u=UNITS[UNIT];return u&&u.data[k]!==undefined?u.data[k]:CT0[k]};
+function markChanged(){document.querySelectorAll('.pfields').forEach(p=>{let any=false;p.querySelectorAll('[data-price]').forEach(o=>{const k=o.dataset.price;const ch=SHEETK.has(k)&&String(CT[k]??'')!==String(sheetVal(k)??'');o.classList.toggle('changed',ch);if(ch)any=true});const b=p.querySelector('.sheetreset');if(b)b.hidden=!any})}
+function lockFields(){
   document.querySelectorAll('.pfields').forEach(p=>{const ins=[...p.querySelectorAll('[data-price]')];const sk=ins.filter(o=>SHEETK.has(o.dataset.price));if(!sk.length)return;const l=p.querySelector('.plabel');
     if(sk.length===ins.length&&l)l.textContent=(l.textContent.startsWith('Textos')?'Textos':'Valores')+' da planilha · '+(UNITS[UNIT]?UNITS[UNIT].name:'');
-    if(!p.querySelector('.sheetnote')){const u=sheetEdit();const n=document.createElement('p');n.className='sheetnote';n.innerHTML='Para mudar, edite a planilha e recarregue o site.'+(u?` <a href="${u}" target="_blank" rel="noopener">Abrir a planilha</a>`:'');(l||p.firstChild).after(n)}})}
+    if(!p.querySelector('.sheetnote')){const u=sheetEdit();const n=document.createElement('p');n.className='sheetnote';n.innerHTML=(WRITE&&SHEET_LIVE?'Pode mudar aqui ou na planilha: um atualiza o outro.':'Pode mudar aqui: vale para esta placa e para o download. Para ficar salvo para todos, mude também na planilha.')+(u?` <a href="${u}" target="_blank" rel="noopener">Abrir a planilha</a>`:'');(l||p.firstChild).after(n);
+      const b=document.createElement('button');b.type='button';b.className='btn sheetreset';b.hidden=true;b.textContent='Voltar ao valor da planilha';p.appendChild(b)}});
+  markChanged()}
 function printSigns(codes,extras){buildPdf(codes,extras);document.body.classList.add('pdf');const done=()=>{const r=document.querySelector('.pdfroot');if(r)r.remove();document.body.classList.remove('pdf')};window.addEventListener('afterprint',done,{once:true});
   (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(()=>window.print(),300))}
 /* todas as placas de sinalização da unidade num .zip (PDF vetorial em tamanho real) */
@@ -1675,7 +1681,8 @@ async function buildUnitZip(say){const list=SIGNS.filter(s=>ZIP_FAM.includes(s.f
       print?'Cada arquivo tem sangria de 3 mm e marcas de corte. A linha embaixo da placa traz código, medida, cor e o raio dos cantos quando a placa é arredondada.':'Arquivos sem sangria: o tamanho da página é o tamanho final da placa.',
       'Material e instalação de cada placa estão no site, embaixo da placa.',
       ...(big1.length?['','Em escala 1:10 (ampliar 10 vezes na produção):',...big1.map(x=>'- '+x)]:[]),
-      ...(est.length?['','MEDIDA ESTIMADA: confirmar no local antes de produzir:',...est.map(x=>'- '+x)]:[])].join('\r\n');
+      ...(est.length?['','MEDIDA ESTIMADA: confirmar no local antes de produzir:',...est.map(x=>'- '+x)]:[]),
+      ...(()=>{const ch=[...SHEETK].filter(k=>k in CT0&&String(CT[k]??'')!==String(sheetVal(k)??''));return ch.length?['','Valores mudados no site (diferentes da planilha):',...ch.map(k=>`- ${(CTLABEL&&CTLABEL[k])||k}: ${String(CT[k]).replace(/\n/g,' / ')} (planilha: ${String(sheetVal(k)??'').replace(/\n/g,' / ')})`)]:[]})()].join('\r\n');
     zip.file('LEIA-ME.txt',txt);say('Compactando…');const blob=await zip.generateAsync({type:'blob'});
     const slug=unit.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'');
     return{blob,name:`ParX_placas_${slug}_${VER==='cobre'?'cobre':'azul'}.zip`}}
@@ -1684,16 +1691,56 @@ async function exportUnitZip(btn){const old=btn.textContent;btn.disabled=true;
   try{const{blob,name}=await buildUnitZip(t=>btn.textContent=t);await saveFile(name,blob);btn.textContent='Pronto'}
   catch(e){console.error(e);btn.textContent='Não deu certo, tente de novo'}
   finally{setTimeout(()=>{btn.disabled=false;btn.textContent=old},2500)}}
+/* ======== ligação com a planilha nos dois sentidos ========
+   planilha → site: lida ao abrir e de novo a cada 30 s enquanto a página está aberta
+   site → planilha: o que se digita nos campos da planilha é gravado nela (precisa do Apps Script da planilha, link em PARX_SITE.write) */
+let WRITE='',SHEET_LIVE=false,SAVE_T=null,SAVE_Q={},SAVE_PREV={},SAVE_UNIT='',SAVING=null;
+const MULTI=new Set(['hours','exit1','insurer']);
+const COLOF=(()=>{const r={};for(const[c,k]of Object.entries(COLS)){if(k==='__unit')continue;if(!r[k]||c==='nome_do_edificio')r[k]=c}return r})();
+const sayS=t=>{const el=$('#sheet-st');if(el)el.textContent=t};
+const toSheet=(k,v)=>MULTI.has(k)?String(v).replace(/\n/g,' | '):String(v);
+function queueSheetSave(k,v){if(!WRITE||!SHEET_LIVE)return;const u=UNITS[UNIT];if(!u)return;
+  if(SAVE_UNIT&&SAVE_UNIT!==u.name)flushSave();SAVE_UNIT=u.name;
+  if(!(k in SAVE_PREV))SAVE_PREV[k]=u.data[k];SAVE_Q[k]=v;u.data[k]=v;clearTimeout(SAVE_T);sayS('Salvando na planilha…');SAVE_T=setTimeout(flushSave,1200)}
+async function postSheet(body){const r=await fetch(WRITE,{method:'POST',body:JSON.stringify(body)});let j=null;try{j=await r.json()}catch(e){}if(!r.ok||!j||!j.ok)throw new Error(j&&j.erro||'falhou');return j}
+function flushSave(){clearTimeout(SAVE_T);const keys=Object.keys(SAVE_Q);if(!keys.length)return SAVING||Promise.resolve();const unit=SAVE_UNIT,q=SAVE_Q,prev=SAVE_PREV;SAVE_Q={};SAVE_PREV={};
+  const valores={};keys.forEach(k=>valores[COLOF[k]||k]=toSheet(k,q[k]));
+  SAVING=(SAVING||Promise.resolve()).then(()=>postSheet({unidade:unit,valores})).then(()=>{if(!Object.keys(SAVE_Q).length)sayS('Salvo na planilha.')})
+    .catch(()=>{const u=UNITS.find(x=>x.name===unit);if(u)keys.forEach(k=>{if(!(k in SAVE_Q))u.data[k]=prev[k]});markChanged();sayS('Não consegui salvar na planilha agora. O valor ficou só nesta tela (marcado em laranja); mude de novo para tentar outra vez.')})
+    .finally(()=>{SAVING=null});return SAVING}
+window.addEventListener('beforeunload',e=>{if(Object.keys(SAVE_Q).length||SAVING){flushSave();e.preventDefault();e.returnValue=''}});
+function fillUnitSel(){const sel=$('#unit-sel');if(!sel)return;sel.innerHTML=UNITS.map((u,i)=>`<option value="${i}">${esc(u.name)}</option>`).join('');sel.value=String(UNIT)}
+async function pullSheet(force){if(!SITE||!SITE.sheet||!SHEET_LIVE)return;if(!force&&(document.hidden||Object.keys(SAVE_Q).length||SAVING))return;
+  const act=document.activeElement;const typing=act&&act.dataset&&act.dataset.price;
+  let list;try{const r=await fetch(SITE.sheet+(SITE.sheet.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});if(!r.ok)return;list=unitsFromCSV(await r.text())}catch(e){return}
+  if(!list.length||Object.keys(SAVE_Q).length||SAVING)return;const cur=UNITS[UNIT]?UNITS[UNIT].name:'';let changed=false;
+  const names=list.map(u=>u.name).join('\n');if(names!==UNITS.map(u=>u.name).join('\n')){const old=UNITS;UNITS=list.map(n=>{const o=old.find(x=>x.name===n.name);return o?Object.assign(o,{data:n.data}):n});UNIT=Math.max(0,UNITS.findIndex(u=>u.name===cur));fillUnitSel();changed=true}
+  const u=UNITS[UNIT],nu=list.find(x=>x.name===u.name);if(!nu)return;
+  const keys=new Set([...Object.keys(u.data),...Object.keys(nu.data)]);
+  keys.forEach(k=>{if(k===typing)return;const was=u.data[k],now=nu.data[k];if(String(was??'')===String(now??''))return;const local=String(CT[k]??'')!==String(was!==undefined?was:CT0[k]??'');u.data[k]=now;if(!local){CT[k]=now!==undefined?now:CT0[k];changed=true}});
+  if(changed){document.querySelectorAll('[data-price]').forEach(o=>{if(o!==document.activeElement)o.value=CT[o.dataset.price]??''});rerenderAll();updateExport();markChanged();sayS('Atualizado com a planilha às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'.')}}
+async function newUnit(){const name=(prompt('Nome da nova unidade (como vai aparecer na lista):')||'').trim();if(!name)return;
+  if(UNITS.some(u=>u.name.toLowerCase()===name.toLowerCase())){alert('Já existe uma unidade com esse nome.');return}
+  await flushSave();const data={};[...SHEETK].forEach(k=>{if(k in CT0&&CT[k]!==undefined)data[k]=String(CT[k])});
+  const valores={};Object.keys(data).forEach(k=>valores[COLOF[k]||k]=toSheet(k,data[k]));sayS('Criando a unidade na planilha…');
+  try{await postSheet({unidade:name,criar:true,valores});UNITS.push({name,data});setUnit(UNITS.length-1);fillUnitSel();sayS(`Unidade "${name}" criada na planilha com os valores da tela. Agora é só ajustar os campos.`)}
+  catch(e){sayS('Não consegui criar a unidade na planilha agora. Tente de novo em instantes.')}}
 function initSite(cfg){document.body.classList.add('site');document.title='Placas ParX';{const _b=buildBoard;buildBoard=function(){_b();if(UNITS.length)lockFields()}}
   const lede=$('.lede');if(lede)lede.textContent='Escolha a unidade, ajuste a placa (seta, destino, setor) e baixe o arquivo para a gráfica. Preços e nomes vêm da planilha da operação: para mudar um valor, altere a planilha.';
   const eb=$('.eyebrow');if(eb)eb.textContent='Kit de placas · uso da equipe';
   const bar=document.createElement('div');bar.className='unitbar';bar.innerHTML='<label for="unit-sel">Unidade</label><select id="unit-sel"></select><button class="btn btn-main" id="pdf-all" type="button">Baixar as placas da unidade (.zip)</button><label class="xopt"><input type="checkbox" id="x-bleed" checked> Sangria de 3 mm e marcas de corte</label><span id="sheet-st" class="dim" role="status"></span>';
   const tabs=$('.vtabs');tabs.after(bar);
-  const how=document.createElement('ol');how.className='howto';how.innerHTML='<li>Escolha a unidade e a cor (azul-marinho ou cobre).</li><li>Confira as placas. Preços, horários e nomes vêm da planilha da operação: para mudar um valor, mude a planilha e recarregue a página.</li><li>Ajuste o que é de cada placa (seta, destino, setor) nos seletores embaixo dela.</li><li>Clique em <b>Baixar PDF</b> na placa, ou em <b>Baixar as placas da unidade</b> para levar todas num .zip. O PDF sai em tamanho real, com sangria de 3 mm e marcas de corte; placas acima de 5 m saem em escala 1:10. O SVG é para quem precisa editar o arquivo.</li><li>Mande para a gráfica com o código, a medida e o material escritos embaixo da placa. Onde aparece <b>medida estimada</b>, confirme a medida no local antes de produzir.</li>';bar.after(how);
+  const how=document.createElement('ol');how.className='howto';how.innerHTML='<li>Escolha a unidade e a cor (azul-marinho ou cobre).</li><li>Confira as placas. Preços, horários e nomes vêm da planilha da operação. '+(cfg.write?'Dá para mudar aqui no site ou na planilha: um atualiza o outro.':'Dá para mudar aqui no site para baixar o arquivo; para ficar salvo para todos, mude também na planilha.')+'</li><li>Ajuste o que é de cada placa (seta, destino, setor) nos seletores embaixo dela.</li><li>Clique em <b>Baixar PDF</b> na placa, ou em <b>Baixar as placas da unidade</b> para levar todas num .zip. O PDF sai em tamanho real, com sangria de 3 mm e marcas de corte; placas acima de 5 m saem em escala 1:10. O SVG é para quem precisa editar o arquivo.</li><li>Mande para a gráfica com o código, a medida e o material escritos embaixo da placa. Onde aparece <b>medida estimada</b>, confirme a medida no local antes de produzir.</li>';bar.after(how);
   $('#unit-sel').addEventListener('change',e=>setUnit(+e.target.value));
   $('#pdf-all').addEventListener('click',e=>exportUnitZip(e.currentTarget));
+  WRITE=cfg.write||'';
+  $('#board').addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.price;if(!k)return;if(SHEETK.has(k))queueSheetSave(k,e.target.value);markChanged()});
+  if(WRITE){const nb=document.createElement('button');nb.type='button';nb.className='btn';nb.id='unit-new';nb.textContent='Nova unidade';$('#unit-sel').after(nb);nb.addEventListener('click',newUnit)}
+  setInterval(()=>pullSheet(false),30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullSheet(false)});
+  $('#board').addEventListener('click',e=>{const b=e.target.closest('.sheetreset');if(!b)return;e.stopPropagation();b.closest('.pfields').querySelectorAll('[data-price]').forEach(o=>{const k=o.dataset.price;if(!SHEETK.has(k))return;CT[k]=sheetVal(k);document.querySelectorAll(`[data-price="${k}"]`).forEach(x=>x.value=CT[k])});rerenderAll();updateExport();markChanged()},true);
+  $('#unit-sel').addEventListener('change',()=>{flushSave()},true);
   const fill=(list,msg)=>{UNITS=list.length?list:[{name:'Unidade exemplo',data:{}}];$('#unit-sel').innerHTML=UNITS.map((u,i)=>`<option value="${i}">${esc(u.name)}</option>`).join('');let saved='';try{saved=localStorage.getItem(LS+'-unit')||''}catch(e){}const idx=Math.max(0,UNITS.findIndex(u=>u.name===saved));setUnit(idx);$('#sheet-st').textContent=msg};
-  if(cfg.sheet){fetch(cfg.sheet,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const u=unitsFromCSV(t);fill(u,u.length?`${u.length} unidade(s) carregada(s) da planilha.`:'A planilha está vazia: mostrando valores de exemplo.')}).catch(()=>fill([],'Não consegui ler a planilha agora. Mostrando valores de exemplo; tente recarregar a página.'))}
+  if(cfg.sheet){fetch(cfg.sheet,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const u=unitsFromCSV(t);SHEET_LIVE=u.length>0;fill(u,u.length?`${u.length} unidade(s) carregada(s) da planilha.`:'A planilha está vazia: mostrando valores de exemplo.')}).catch(()=>fill([],'Não consegui ler a planilha agora. Mostrando valores de exemplo; tente recarregar a página.'))}
   else fill([],'Planilha ainda não conectada: mostrando valores de exemplo.');
 }
 if(SITE)initSite(SITE);
