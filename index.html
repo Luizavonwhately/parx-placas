@@ -182,6 +182,8 @@ body.site .panel,body.site #ajustes,body.site #share-st,body.site .layers,body.s
 .unitbar .btn-main{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .howto{margin:14px 0 0;padding-left:18px;max-width:72ch;color:var(--fg);display:flex;flex-direction:column;gap:4px}
 .pdfbtn{margin-top:8px;align-self:flex-start}
+body.site [data-price].locked{background:transparent;border-style:dashed;color:var(--muted);cursor:not-allowed;box-shadow:none}
+.sheetnote{margin:2px 0 6px;font-size:12px;line-height:1.4;color:var(--muted)}.sheetnote a{color:var(--fg);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .xopt{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;cursor:pointer}.xopt input{width:16px;height:16px;accent-color:var(--fg)}
 .xopts{display:flex;gap:14px;align-items:center;margin:12px 0 4px}
 .xbtns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
@@ -1654,9 +1656,13 @@ function unitsFromCSV(t){const rows=parseCSV(t);if(rows.length<2)return [];const
 let UNITS=[],UNIT=0;
 function setUnit(i){UNIT=Math.max(0,Math.min(UNITS.length-1,i));const u=UNITS[UNIT];if(!u)return;Object.keys(CT0).forEach(k=>CT[k]=CT0[k]);Object.assign(CT,u.data);
   buildBoard();updateExport();try{localStorage.setItem(LS+'-unit',u.name)}catch(e){}const sel=$('#unit-sel');if(sel)sel.value=String(UNIT);lockFields()}
-function lockFields(){document.querySelectorAll('[data-price]').forEach(o=>{o.readOnly=true;o.title='Este valor vem da planilha da operação'});
-  document.querySelectorAll('.plabel').forEach(l=>l.textContent=(l.textContent.startsWith('Textos')?'Textos':'Valores')+' da planilha · '+(UNITS[UNIT]?UNITS[UNIT].name:''));
-}
+/* só trava o que vem da planilha; nome, cargo e contato da papelaria continuam editáveis */
+const SHEETK=new Set(Object.values(COLS));
+const sheetEdit=()=>{const m=((SITE&&SITE.sheet)||'').match(/spreadsheets\/d\/([\w-]+)/);return m?`https://docs.google.com/spreadsheets/d/${m[1]}/edit`:''};
+function lockFields(){document.querySelectorAll('[data-price]').forEach(o=>{if(!SHEETK.has(o.dataset.price))return;o.readOnly=true;o.tabIndex=-1;o.classList.add('locked');o.title='Este valor vem da planilha da operação. Para mudar, edite a planilha e recarregue o site.'});
+  document.querySelectorAll('.pfields').forEach(p=>{const ins=[...p.querySelectorAll('[data-price]')];const sk=ins.filter(o=>SHEETK.has(o.dataset.price));if(!sk.length)return;const l=p.querySelector('.plabel');
+    if(sk.length===ins.length&&l)l.textContent=(l.textContent.startsWith('Textos')?'Textos':'Valores')+' da planilha · '+(UNITS[UNIT]?UNITS[UNIT].name:'');
+    if(!p.querySelector('.sheetnote')){const u=sheetEdit();const n=document.createElement('p');n.className='sheetnote';n.innerHTML='Para mudar, edite a planilha e recarregue o site.'+(u?` <a href="${u}" target="_blank" rel="noopener">Abrir a planilha</a>`:'');(l||p.firstChild).after(n)}})}
 function printSigns(codes,extras){buildPdf(codes,extras);document.body.classList.add('pdf');const done=()=>{const r=document.querySelector('.pdfroot');if(r)r.remove();document.body.classList.remove('pdf')};window.addEventListener('afterprint',done,{once:true});
   (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(()=>window.print(),300))}
 /* todas as placas de sinalização da unidade num .zip (PDF vetorial em tamanho real) */
@@ -1678,7 +1684,7 @@ async function exportUnitZip(btn){const old=btn.textContent;btn.disabled=true;
   try{const{blob,name}=await buildUnitZip(t=>btn.textContent=t);await saveFile(name,blob);btn.textContent='Pronto'}
   catch(e){console.error(e);btn.textContent='Não deu certo, tente de novo'}
   finally{setTimeout(()=>{btn.disabled=false;btn.textContent=old},2500)}}
-function initSite(cfg){document.body.classList.add('site');document.title='Placas ParX';
+function initSite(cfg){document.body.classList.add('site');document.title='Placas ParX';{const _b=buildBoard;buildBoard=function(){_b();if(UNITS.length)lockFields()}}
   const lede=$('.lede');if(lede)lede.textContent='Escolha a unidade, ajuste a placa (seta, destino, setor) e baixe o arquivo para a gráfica. Preços e nomes vêm da planilha da operação: para mudar um valor, altere a planilha.';
   const eb=$('.eyebrow');if(eb)eb.textContent='Kit de placas · uso da equipe';
   const bar=document.createElement('div');bar.className='unitbar';bar.innerHTML='<label for="unit-sel">Unidade</label><select id="unit-sel"></select><button class="btn btn-main" id="pdf-all" type="button">Baixar as placas da unidade (.zip)</button><label class="xopt"><input type="checkbox" id="x-bleed" checked> Sangria de 3 mm e marcas de corte</label><span id="sheet-st" class="dim" role="status"></span>';
