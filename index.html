@@ -8,7 +8,9 @@
 <script>
 /* Configuração do kit: link de leitura (CSV) da planilha das unidades no Google Drive.
    Planilha: "ParX - Planilha das unidades (site de placas)". Uma linha por unidade. */
-window.PARX_SITE = { sheet: "https://docs.google.com/spreadsheets/d/1B9ujnAY7kFyqVDOvzl-nl-s7c1r5moM8kTcQjR9mzdM/export?format=csv" };
+window.PARX_SITE = { sheet: "https://docs.google.com/spreadsheets/d/1B9ujnAY7kFyqVDOvzl-nl-s7c1r5moM8kTcQjR9mzdM/export?format=csv",
+  /* Apps Script da planilha (apps-script.gs): deixa o site gravar o que é digitado nos campos */
+  write: "https://script.google.com/macros/s/AKfycbzoo6l51F1yfeT_JioRQWFqlbdPjAGK_YrVfAPUbZJGCpflxSY69jGI7xIcDYrfWeOHMg/exec" };
 </script>
 </head>
 <body>
