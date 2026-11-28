@@ -184,6 +184,7 @@ body.site .panel,body.site #ajustes,body.site #share-st,body.site .layers,body.s
 .unitbar .btn-main{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .howto{margin:14px 0 0;padding-left:18px;max-width:72ch;color:var(--fg);display:flex;flex-direction:column;gap:4px}
 .pdfbtn{margin-top:8px;align-self:flex-start}
+.why{display:block;font-size:12px;line-height:1.35;color:var(--muted);margin-top:2px}
 body.site [data-price].changed{border-color:#C98A2E;box-shadow:inset 3px 0 0 #C98A2E}
 .sheetreset{margin-top:8px;font-size:12px;padding:5px 10px}
 .sheetnote{margin:2px 0 6px;font-size:12px;line-height:1.4;color:var(--muted)}.sheetnote a{color:var(--fg);font-weight:700;text-decoration:underline;text-underline-offset:2px}
@@ -946,14 +947,14 @@ const FAM=[
 ];
 const SIGNS=[
 /* A */
-{code:'A1',fam:'fachada',name:'Painel de marca',w:250,h:150,est:1,mat:'ACM com estrutura, letra caixa ou adesivo. Topo do totem ou fachada.',r:()=>`<div class="sign bg-p" style="align-items:center;justify-content:center;padding:${c(15)}">${logoW(175)}</div>`},
-{code:'A1b',fam:'fachada',name:'Painel de marca vertical',w:100,h:150,est:1,mat:'Aplicação vertical da marca: PAR em cima e X grande. Topo de totem estreito, pilar de fachada ou testeira vertical.',r:()=>`<div class="sign bg-p" style="align-items:center;justify-content:center;padding:${c(12)}">${logoV(62)}</div>`},
-{code:'A2',fam:'fachada',name:'Faixa de fachada, entrada e saída',w:600,h:75,est:1,mat:'ACM ou lona tensionada sobre a fachada, acima dos acessos.',r:()=>`<div class="sign bg-p" style="align-items:center;justify-content:space-between;padding:${c(7)} ${c(10)};gap:${c(10)}">
+{code:'A1',fam:'fachada',name:'Painel de marca',w:244,h:122,pad:1,why:'Meia chapa de ACM (1,22 × 5,00 m): duas por chapa, sem sobra.',mat:'ACM com estrutura, letra caixa ou adesivo. Topo do totem ou fachada.',r:()=>`<div class="sign bg-p" style="align-items:center;justify-content:center;padding:${c(15)}">${logoW(175)}</div>`},
+{code:'A1b',fam:'fachada',name:'Painel de marca vertical',w:100,h:150,pad:1,why:'Formato 2:3, cortado no comprimento da chapa.',mat:'Aplicação vertical da marca: PAR em cima e X grande. Topo de totem estreito, pilar de fachada ou testeira vertical.',r:()=>`<div class="sign bg-p" style="align-items:center;justify-content:center;padding:${c(12)}">${logoV(62)}</div>`},
+{code:'A2',fam:'fachada',name:'Faixa de fachada, entrada e saída',w:600,h:66,pad:1,why:'3,96 m²: cabe no limite de 4 m² da Lei Cidade Limpa para testada de 10 a 100 m, com a mesma largura de 6 m.',mat:'ACM ou lona tensionada sobre a fachada, acima dos acessos.',r:()=>`<div class="sign bg-p" style="align-items:center;justify-content:space-between;padding:${c(7)} ${c(10)};gap:${c(10)}">
   <span class="rowc" style="gap:${c(7)}">${circ('down',58)}${hl('Saída',23)}</span>
   ${box(hl(esc(ID.callWord),fit(ID.callWord,120,11)),1.3,4,'padding:'+c(4.5)+' '+c(10))}
   <span class="rowc" style="gap:${c(7)}">${hl('Entrada',23)}${circ('up',58)}</span></div>`},
-{code:'A3',fam:'fachada',name:'Faixa de fachada, acesso único',w:600,h:75,est:1,mat:'ACM ou lona tensionada sobre a fachada.',r:()=>`<div class="sign bg-p" style="align-items:center;justify-content:center;padding:${c(8)} ${c(12)};gap:${c(14)}">${logoW(108)}${bar(4)}<span class="rowc" style="gap:${c(11)}">${circ('up',48)}${hl(esc(ID.callWord),fit(ID.callWord,240,32))}${circ('up',48)}</span></div>`},
-{code:'A4',fam:'fachada',name:'Totem Estacione · logo no topo',w:60,h:170,est:1,mat:'Irmão do A5 com a ordem invertida: logo ParX emoldurado no topo e Estacione na base. Topo arredondado, ACM sobre base para chumbar.',
+{code:'A3',fam:'fachada',name:'Faixa de fachada, acesso único',w:600,h:66,pad:1,why:'3,96 m²: cabe no limite de 4 m² da Lei Cidade Limpa para testada de 10 a 100 m, com a mesma largura de 6 m.',mat:'ACM ou lona tensionada sobre a fachada.',r:()=>`<div class="sign bg-p" style="align-items:center;justify-content:center;padding:${c(8)} ${c(12)};gap:${c(14)}">${logoW(108)}${bar(4)}<span class="rowc" style="gap:${c(11)}">${circ('up',48)}${hl(esc(ID.callWord),fit(ID.callWord,240,32))}${circ('up',48)}</span></div>`},
+{code:'A4',fam:'fachada',name:'Totem Estacione · logo no topo',w:60,h:180,pad:1,why:'Totem padrão de mercado (0,60 × 1,80 m).',mat:'Irmão do A5 com a ordem invertida: logo ParX emoldurado no topo e Estacione na base. Topo arredondado, ACM sobre base para chumbar.',
  vars:[{k:'dir',label:'Seta',opts:DIRS,def:'right'}],
  r:v=>{const W=60,Hh=152,y=p=>c(Hh*p),y2=p=>c(Hh*p+18);
   return `<div class="sign bg-p" style="border-radius:${c(9.6)} ${c(9.6)} 0 0;display:block">
@@ -964,7 +965,7 @@ const SIGNS=[
   <span class="abs" style="left:${c(W*.085)};right:${c(W*.07)};top:${y(.495)};bottom:${y(.235)};display:flex;flex-direction:column;justify-content:space-around">${prow('1ª hora',CT.firstHour,W*.042,W*.13)}${prow('Demais/'+H,CT.addHour,W*.042,W*.13)}${prow('Período<br>12 '+H,CT.period12,W*.042,W*.13)}</span>
   <span class="abs" style="left:0;right:0;top:${y2(.785)};height:${c(W*.025)};background:var(--s-neutral)"></span>
   <span class="abs" style="left:0;right:0;top:${y2(.81)};bottom:0;display:grid;place-items:center">${hl(esc(ID.callWord),fit(ID.callWord,W*.84,W*.11))}</span></div>`}},
-{code:'A4b',fam:'fachada',name:'Totem Estacione · alto',w:60,h:180,est:1,mat:'Totem de 0,60 × 1,80 m em ACM, topo arredondado. Logo emoldurado no topo, chamada e seta no meio, preços embaixo.',
+{code:'A4b',fam:'fachada',name:'Totem Estacione · alto',w:60,h:180,pad:1,why:'Totem padrão de mercado (0,60 × 1,80 m).',mat:'Totem de 0,60 × 1,80 m em ACM, topo arredondado. Logo emoldurado no topo, chamada e seta no meio, preços embaixo.',
  vars:[{k:'dir',label:'Seta',opts:DIRS,def:'right'}],
  r:v=>{const W=60;
   return `<div class="sign bg-p" style="border-radius:${c(9.6)} ${c(9.6)} 0 0;flex-direction:column;align-items:stretch;padding:${c(1.14)} ${c(1.14)} ${c(6)};gap:${c(4.6)}">
@@ -974,7 +975,7 @@ const SIGNS=[
   <span style="display:flex;flex-direction:column;gap:${c(RAIL)};padding:0 ${c(4)} 0 ${c(5)}">${prow('1ª hora',CT.firstHour,2.6,7.6)}${prow('Demais/'+H,CT.addHour,2.6,7.6)}${prow('Período<br>12 '+H,CT.period12,2.6,7.6)}</span>
   ${hr(W*.025,'margin-inline:'+c(-1.14)+';margin-top:auto')}
   <span style="display:grid;place-items:center">${lb('Entrada de<br>veículos',2.8,'text-align:center')}</span></div>`}},
-{code:'A4c',fam:'fachada',name:'Totem Estacione · preços em destaque',w:60,h:180,est:1,mat:'Totem de 0,60 × 1,80 m em ACM, topo arredondado. Logo solto no topo e quadro de preços lilás, que pode ser trocado sem refazer o totem.',
+{code:'A4c',fam:'fachada',name:'Totem Estacione · preços em destaque',w:60,h:180,pad:1,why:'Totem padrão de mercado (0,60 × 1,80 m).',mat:'Totem de 0,60 × 1,80 m em ACM, topo arredondado. Logo solto no topo e quadro de preços lilás, que pode ser trocado sem refazer o totem.',
  vars:[{k:'dir',label:'Seta',opts:DIRS,def:'right'}],
  r:v=>{const W=60;
   return `<div class="sign bg-p" style="border-radius:${c(9.6)} ${c(9.6)} 0 0;flex-direction:column;align-items:center;padding:${c(9)} ${c(5)} ${c(5)};gap:${c(5)}">
@@ -983,7 +984,7 @@ const SIGNS=[
   ${box(hl(esc(ID.callWord),fit(ID.callWord,40,5.4)),W*.019,W*.05,'align-self:stretch;padding:'+c(2.6)+' 0')}
   ${circ(v.dir,30)}
   <span class="bg-s" style="align-self:stretch;margin-top:auto;border-radius:${c(3)};display:flex;flex-direction:column;gap:${c(RAIL)};padding:${c(4.4)} ${c(3.4)} ${c(4.4)} ${c(3.4)}">${lb('Tabela de<br>preços',2.6,'text-align:center;margin-bottom:'+c(-2.4))}${prow('<span class="nw">1ª hora</span>',CT.firstHour,2.4,6.6)}${prow('Demais/'+H,CT.addHour,2.4,6.6)}${prow('Período<br>12 '+H,CT.period12,2.4,6.6)}</span></div>`}},
-{code:'A5',fam:'fachada',name:'Totem Estacione (placa da identidade)',w:60,h:170,est:1,mat:'Placa-mãe da identidade nova, do arquivo "parx ajustes". Proporções medidas na placa original.',
+{code:'A5',fam:'fachada',name:'Totem Estacione (placa da identidade)',w:60,h:180,pad:1,why:'Totem padrão de mercado (0,60 × 1,80 m).',mat:'Placa-mãe da identidade nova, do arquivo "parx ajustes". Proporções medidas na placa original.',
  vars:[{k:'dir',label:'Seta',opts:DIRS,def:'right'}],
  r:v=>{const W=60,Hh=152,y=p=>c(Hh*p),y2=p=>c(Hh*p+18);
   return `<div class="sign bg-p" style="border-radius:${c(9.6)} ${c(9.6)} 0 0;display:block">
@@ -994,7 +995,7 @@ const SIGNS=[
   <span class="abs" style="left:${c(W*.085)};right:${c(W*.07)};top:${y(.47)};bottom:${y(.262)};display:flex;flex-direction:column;justify-content:space-around">${prow('1ª hora',CT.firstHour,W*.042,W*.13)}${prow('Demais/'+H,CT.addHour,W*.042,W*.13)}${prow('Período<br>12 '+H,CT.period12,W*.042,W*.13)}</span>
   <span class="abs" style="left:0;right:0;top:${y2(.761)};height:${c(W*.025)};background:var(--s-neutral)"></span>
   <span class="abs" style="left:${c(W*.047)};right:${c(W*.05)};top:${y2(.812)};bottom:${y(.026)};display:grid;place-items:center">${logoW(W*.9)}</span></div>`}},
-{code:'A6',fam:'fachada',name:'Totem monolito',w:70,h:230,est:1,mat:'Totem dupla face em ACM sobre base de concreto, com painel de LED de vagas. Formato comum na entrada de garagens de shopping e aeroporto das grandes redes.',
+{code:'A6',fam:'fachada',name:'Totem monolito',w:70,h:210,pad:1,why:'1,47 m²: dentro do limite de 1,5 m² da Lei Cidade Limpa para testada menor que 10 m.',mat:'Totem dupla face em ACM sobre base de concreto, com painel de LED de vagas. Formato comum na entrada de garagens de shopping e aeroporto das grandes redes.',
  vars:[{k:'st',label:'Painel de vagas',opts:[['livre','Vagas livres'],['lotado','Lotado']]},{k:'n',label:'Vagas livres',type:'text',def:'128'},{k:'dir',label:'Seta',opts:[['right','→ Direita'],['left','← Esquerda'],['up','↑ Em frente']],def:'right'}],
  r:v=>{const W=70;const P='M7.4 6.6h6.6a3 3 0 0 1 3 3v1.8a3 3 0 0 1-3 3h-3.6v3.4h-3zM10.4 9.2v3h3.4a.9.9 0 0 0 .9-.9V10.1a.9.9 0 0 0-.9-.9z';const L=v.st==='lotado';
   return `<div class="sign bg-p" style="border-radius:${c(11.2)} ${c(11.2)} 0 0;flex-direction:column;align-items:center;padding:${c(5)} ${c(5)} ${c(6)};gap:${c(4)}">
@@ -1006,7 +1007,7 @@ const SIGNS=[
   ${hr(W*.025,'align-self:stretch;margin-inline:'+c(-5))}
   <span class="rowc" style="gap:${c(3.4)};margin-top:auto">${circ(v.dir,18)}${hl('Entrada',5.2)}</span></div>`}}
 /* B */,
-{code:'B1',fam:'precos',name:'Tabela de preços completa',w:80,h:170,est:1,mat:'ACM com impressão UV, valores em vinil recortado. Na guarita ou no caixa.',r:()=>{const W=80;
+{code:'B1',fam:'precos',name:'Tabela de preços completa',w:80,h:160,pad:1,why:'Formato 1:2 na largura da chapa de ACM (1,22 m), sem emenda.',mat:'ACM com impressão UV, valores em vinil recortado. Na guarita ou no caixa.',r:()=>{const W=80;
   const rows=[['Até 1 hora',CT.firstHour],['Demais/'+H,CT.addHour],['Diária 12 '+H,CT.daily12],['Após período<br>de 12 '+H,CT.after12],['Mensal carro',CT.monthlyCar],['Mensal moto',CT.monthlyMoto]];
   return `<div class="sign bg-p" style="flex-direction:column;padding:${c(4)} ${c(6)} ${c(4.5)};gap:${c(2.6)}">
   <span style="display:grid;place-items:center">${logoW(W*.42)}</span>
@@ -1033,9 +1034,9 @@ const SIGNS=[
   <span style="flex:1;display:grid;place-items:center">${price(CT[v.t],W*.31)}</span>
   ${hr(W*.025)}<span style="padding:${c(2.5)};display:grid;place-items:center">${logoW(W*.5)}</span>
   <span style="height:${c(1.8)};background:var(--fx-metal);flex:none"></span></div>`}},
-{code:'B4',fam:'precos',name:'Quadro de preço do totem',w:95,h:95,est:1,mat:'ACM com valores em vinil recortado. Vai preso ao poste do totem.',r:()=>`<div class="sign" style="display:block">${priceBox(95)}</div>`}
+{code:'B4',fam:'precos',name:'Quadro de preço do totem',w:100,h:100,pad:1,why:'Quadrado de 1 m, cortado da chapa de 1,22 m.',mat:'ACM com valores em vinil recortado. Vai preso ao poste do totem.',r:()=>`<div class="sign" style="display:block">${priceBox(95)}</div>`}
 /* C */,
-{code:'C1',fam:'aereas',name:'Direcional aérea',w:270,h:60,est:1,mat:'ACM 3 mm dupla face, pendurado por cabo de aço. Seta e texto em película refletiva.',
+{code:'C1',fam:'aereas',name:'Direcional aérea',w:240,h:60,pad:1,why:'Formato 4:1, quatro por largura de chapa.',mat:'ACM 3 mm dupla face, pendurado por cabo de aço. Seta e texto em película refletiva.',
  vars:[{k:'dest',label:'Destino',opts:[['saida','Saída'],['acesso','Acesso ao piso'],['vagas','Vagas especiais'],['recepcao','Recepção'],['retorno','Retorno']]},{k:'dir',label:'Seta',opts:[['auto','Padrão do destino']].concat(DIRS)},{k:'floor',label:'Piso (acesso)',opts:()=>floors().map(f=>[f,f])}],
  r:v=>{const D={saida:{t:'Saída',dir:'left',cl:['speed','ped','light','two']},acesso:{t:'Acesso ao',dir:'up',cl:['speed','light']},vagas:{t:'Vagas especiais',dir:'right',cl:['speed','ped','light','two']},recepcao:{t:'Recepção',dir:'right',cl:['speed','ped','light','two']},retorno:{t:'Retorno',dir:'left',cl:['speed','ped','light','two'],icon:'uturn'}}[v.dest];
   const dir=v.dir==='auto'?D.dir:v.dir;const right=['right','up-right','down-right'].includes(dir);
@@ -1046,17 +1047,17 @@ const SIGNS=[
   const text=`<span style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:${al};text-align:${ta};gap:${c(2)}">${hl(D.t,v.dest==='vagas'?10:13)}${sub}</span>`;
   const ar=D.icon?circ('up',44,D.icon):circ(dir,44);const cl=cluster(D.cl,20,2);
   return `<div class="sign bg-p" style="align-items:center;padding:${c(5)} ${c(7)};gap:${c(6)}">${right?cl+bar(3)+text+ar:ar+text+bar(3)+cl}</div>`}},
-{code:'C2',fam:'aereas',name:'Identificação de piso aérea',w:200,h:45,est:1,mat:'ACM 3 mm dupla face, na entrada de cada piso.',
+{code:'C2',fam:'aereas',name:'Identificação de piso aérea',w:200,h:50,pad:1,why:'Formato 4:1.',mat:'ACM 3 mm dupla face, na entrada de cada piso.',
  vars:[{k:'floor',label:'Piso',opts:()=>floors().map(f=>[f,f])}],
  r:v=>`<div class="sign bg-p" style="align-items:center;justify-content:center;padding:${c(4)} ${c(8)};gap:${c(7)}">${cluster(['speed','ped','light'],20,3)}${bar(4)}${floorStack(v.floor,11)}${bar(4)}${circ('up',30,'updown')}</div>`},
-{code:'C3',fam:'aereas',name:'Saída dupla com aviso',w:320,h:45,est:1,mat:'ACM 3 mm dupla face, em cruzamento de fluxos.',
+{code:'C3',fam:'aereas',name:'Saída dupla com aviso',w:300,h:50,pad:1,why:'Formato 6:1.',mat:'ACM 3 mm dupla face, em cruzamento de fluxos.',
  vars:[{k:'floor',label:'Piso',opts:()=>floors().map(f=>[f,f])}],
  r:v=>`<div class="sign bg-p" style="align-items:center;justify-content:space-between;padding:${c(4)} ${c(5)};gap:${c(4)}">
   ${circ('left',30)}${hl('Saída',9)}${lb('Atenção<br>veículos<br>entrando<br>à esquerda',2.7,'text-align:center')}
   ${bar(4)}${floorStack(v.floor,10)}${bar(4)}${cluster(['speed','ped','light'],12.5,2)}
   ${hl('Saída',9)}${circ('up',30)}</div>`},
-{code:'C4',fam:'aereas',name:'Proibido estacionar nesta área',w:45,h:55,est:1,mat:'ACM com placa R-6a impressa. Acompanha a aérea em áreas de manobra.',norma:1,
- r:()=>`<div class="sign bg-p" style="flex-direction:column;align-items:center;justify-content:center;padding:${c(4)};gap:${c(3.5)}">${regNo(30,'E')}${lb('Proibido estacionar<br>nesta área',2.8,'text-align:center')}</div>`}
+{code:'C4',fam:'aereas',name:'Proibido estacionar nesta área',w:50,h:70,pad:1,why:'Série de mercado 50 × 70 cm, com o círculo oficial de 40 cm (mínimo do CONTRAN e medida da CET).',mat:'ACM com placa R-6a impressa. Acompanha a aérea em áreas de manobra.',norma:1,
+ r:()=>`<div class="sign bg-p" style="flex-direction:column;align-items:center;justify-content:center;padding:${c(4)};gap:${c(3.5)}">${regNo(40,'E')}${lb('Proibido estacionar<br>nesta área',2.8,'text-align:center')}</div>`}
 /* D */,
 {code:'D1',fam:'piso',name:'Entrada e saída de veículos',w:60,h:180,mat:'Totem em ACM de 0,60 × 1,80 m sobre base para chumbar.',
  r:()=>{const W=60;return `<div class="sign bg-p" style="border-radius:${c(9.6)} ${c(9.6)} calc(var(--u) * var(--rint)) calc(var(--u) * var(--rint));flex-direction:column;align-items:center;justify-content:space-between;padding:${c(6)} ${c(5)} ${c(7)};text-align:center">
@@ -1074,7 +1075,7 @@ const SIGNS=[
   ${hr(W*.02,'align-self:stretch;margin-inline:'+c(-6))}
   ${cluster(['speed','ped','light'],11,3)}
   <span style="display:grid;place-items:center">${logoV(18)}</span></div>`}},
-{code:'D2',fam:'piso',name:'Totem de saída com destinos',w:50,h:180,est:1,mat:'ACM sobre poste, no ponto de decisão antes da saída.',norma:1,
+{code:'D2',fam:'piso',name:'Totem de saída com destinos',w:60,h:180,pad:1,why:'Totem padrão de mercado (0,60 × 1,80 m).',mat:'ACM sobre poste, no ponto de decisão antes da saída.',norma:1,
  r:()=>{const W=50;return `<div class="sign bg-p" style="border-radius:${c(8.0)} ${c(8.0)} calc(var(--u) * var(--rint)) calc(var(--u) * var(--rint));flex-direction:column;padding:${c(3)} ${c(4)} ${c(4)};gap:${c(3.5)}">
   ${box(hl('Saída',W*.15),W*.019,W*.05,'padding:'+c(3)+' 0;border-radius:'+c(W*.12)+' '+c(W*.12)+' '+c(W*.05)+' '+c(W*.05))}
   <span style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:${c(3)}">${circ('up-left',18)}${lb(br(CT.exit1),3.2)}</span>
@@ -1084,18 +1085,18 @@ const SIGNS=[
   <span style="display:flex;justify-content:space-around;flex:none">${regItem('speed',10)}${regItem('ped',10)}</span>
   ${hr(W*.025,'margin-inline:'+c(-4))}
   <span style="display:grid;place-items:center">${logoW(W*.75)}</span></div>`}},
-{code:'D3',fam:'piso',name:'Atenção, respeite as sinalizações',w:60,h:90,est:1,mat:'ACM ou adesivo em pilar, nas entradas de cada piso.',norma:1,
+{code:'D3',fam:'piso',name:'Atenção, respeite as sinalizações',w:60,h:90,pad:1,why:'Placa média padrão (2:3).',mat:'ACM ou adesivo em pilar, nas entradas de cada piso.',norma:1,
  r:()=>{const W=60;return `<div class="sign bg-p" style="flex-direction:column;align-items:center;padding:${c(4)} ${c(4)} ${c(3.5)};gap:${c(2.6)};text-align:center">${circ('up',W*.42,'two')}${hl('Atenção',W*.105)}${lb('Respeite as<br>sinalizações',W*.05)}${hr(W*.025,'align-self:stretch;margin-inline:'+c(-4))}<span style="display:flex;justify-content:space-around;align-self:stretch">${regItem('speed',14)}${regItem('ped',14)}</span></div>`}},
 {code:'D4',fam:'piso',name:'Exclusivo credenciados',w:30,h:100,mat:'ACM sobre poste, ao lado da cancela de mensalistas (medida do material atual).',
  r:()=>`<div class="sign bg-p" style="padding:${c(1.8)}">${box(`<span class="d up hl vt" style="${fs(4.8)};line-height:1.16">Exclusivo<br>credenciados</span>`,.8,2,'width:100%;height:100%')}</div>`},
-{code:'D5',fam:'piso',name:'Retorno',w:50,h:80,est:1,mat:'ACM no pilar ou na parede, antes do ponto de retorno.',r:()=>circP('retorno',['Retorno'],'Siga a seta')},
-{code:'D6',fam:'piso',name:'Rampa de subida',w:50,h:80,est:1,mat:'ACM antes do início da rampa.',r:()=>circP('rampaSobe',['Rampa de','subida'],'Reduza a<br>velocidade')},
-{code:'D7',fam:'piso',name:'Rampa de descida',w:50,h:80,est:1,mat:'ACM antes do início da rampa.',r:()=>circP('rampaDesce',['Rampa de','descida'],'Reduza a<br>velocidade')},
-{code:'D8',fam:'piso',name:'Curva',w:50,h:80,est:1,mat:'ACM antes da curva, no lado de fora.',vars:[{k:'lado',label:'Lado',opts:[['dir','Curva à direita'],['esq','Curva à esquerda']]}],r:v=>circP('curva',['Curva à',v.lado==='esq'?'esquerda':'direita'],'Reduza a<br>velocidade',v.lado==='esq')},
-{code:'D9',fam:'piso',name:'Altura máxima',w:50,h:80,est:1,mat:'ACM na entrada do piso ou antes do gabarito. O valor muda por unidade.',r:()=>circP('alturaMax',['Altura','máxima','<span class="nu">'+esc(CT.height)+'</span>'],'Confira antes<br>de entrar')},
-{code:'D10',fam:'piso',name:'Mantenha a direita',w:50,h:80,est:1,mat:'ACM nas rampas e corredores de mão dupla.',r:()=>circP('direita',['Mantenha','a direita'],'Corredor de<br>mão dupla')}
+{code:'D5',fam:'piso',name:'Retorno',w:60,h:90,pad:1,why:'Placa média padrão (2:3), mesma medida da família de piso.',mat:'ACM no pilar ou na parede, antes do ponto de retorno.',r:()=>circP('retorno',['Retorno'],'Siga a seta')},
+{code:'D6',fam:'piso',name:'Rampa de subida',w:60,h:90,pad:1,why:'Placa média padrão (2:3), mesma medida da família de piso.',mat:'ACM antes do início da rampa.',r:()=>circP('rampaSobe',['Rampa de','subida'],'Reduza a<br>velocidade')},
+{code:'D7',fam:'piso',name:'Rampa de descida',w:60,h:90,pad:1,why:'Placa média padrão (2:3), mesma medida da família de piso.',mat:'ACM antes do início da rampa.',r:()=>circP('rampaDesce',['Rampa de','descida'],'Reduza a<br>velocidade')},
+{code:'D8',fam:'piso',name:'Curva',w:60,h:90,pad:1,why:'Placa média padrão (2:3), mesma medida da família de piso.',mat:'ACM antes da curva, no lado de fora.',vars:[{k:'lado',label:'Lado',opts:[['dir','Curva à direita'],['esq','Curva à esquerda']]}],r:v=>circP('curva',['Curva à',v.lado==='esq'?'esquerda':'direita'],'Reduza a<br>velocidade',v.lado==='esq')},
+{code:'D9',fam:'piso',name:'Altura máxima',w:60,h:90,pad:1,why:'Placa média padrão (2:3), mesma medida da família de piso.',mat:'ACM na entrada do piso ou antes do gabarito. O valor muda por unidade.',r:()=>circP('alturaMax',['Altura','máxima','<span class="nu">'+esc(CT.height)+'</span>'],'Confira antes<br>de entrar')},
+{code:'D10',fam:'piso',name:'Mantenha a direita',w:60,h:90,pad:1,why:'Placa média padrão (2:3), mesma medida da família de piso.',mat:'ACM nas rampas e corredores de mão dupla.',r:()=>circP('direita',['Mantenha','a direita'],'Corredor de<br>mão dupla')}
 /* E */,
-{code:'E1',fam:'avisos',name:'Use o cinto e cuidado pedestres',w:90,h:50,est:1,mat:'ACM ou adesivo em parede, perto das saídas.',
+{code:'E1',fam:'avisos',name:'Use o cinto e cuidado pedestres',w:90,h:60,pad:1,why:'Placa média padrão na horizontal (3:2).',mat:'ACM ou adesivo em parede, perto das saídas.',
  r:()=>{const col=(k,l,law)=>`<span style="display:flex;flex-direction:column;align-items:center;gap:${c(2)}">${chip(k,19)}${lb(l,3.2)}${tx(esc(law),1.4)}</span>`;
   return `<div class="sign bg-p" style="flex-direction:column;padding:${c(4)} ${c(5)} ${c(3)}"><span style="flex:1;display:grid;grid-template-columns:1fr auto 1fr;gap:${c(4)};align-items:start;text-align:center">${col('belt','Use o cinto',CT.lawBelt)}${bar(1)}${col('walk','Cuidado<br>pedestres',CT.lawPed)}</span><span style="display:flex;align-items:center;gap:${c(3)};margin-top:${c(2)}">${hr(1.6,'flex:1')}${logoW(14)}</span></div>`}},
 {code:'E2',fam:'avisos',name:'Proibido pedestres',w:30,h:40,mat:'6 unidades: 2 em cada entrada e saída, uma de cada lado (do material atual).',norma:1,
@@ -1111,9 +1112,9 @@ const SIGNS=[
   <span style="display:flex;flex-direction:column;gap:${c(RAIL)};padding-block:${c(1)}">${t.map(([l,v])=>prow(l,v,2,4.6)).join('')}</span>
   ${hr(W*.025,'margin-inline:'+c(-4))}
   ${tx('O ambiente está sendo filmado. As imagens são confidenciais e protegidas nos termos da lei.',1.5)}${tx(esc(CT.lawCam),1.2)}</div>`}},
-{code:'E4',fam:'avisos',name:'Área de motos',w:70,h:35,est:1,mat:'ACM ou adesivo em parede, na área de motos.',
+{code:'E4',fam:'avisos',name:'Área de motos',w:80,h:40,pad:1,why:'Formato 2:1 da série de mercado.',mat:'ACM ou adesivo em parede, na área de motos.',
  r:()=>`<div class="sign bg-p" style="align-items:center;padding:${c(4)} ${c(5)};gap:${c(5)}">${chip('moto',24)}<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:${c(2)}">${hl('Motos',5)}${tx('Para sua tranquilidade, leve com você o capacete, a mochila e outros pertences.',2)}</span></div>`},
-{code:'E5',fam:'avisos',name:'Quadro de informações ao consumidor',w:230,h:52,est:1,mat:'ACM com impressão UV, ao lado do caixa.',
+{code:'E5',fam:'avisos',name:'Quadro de informações ao consumidor',w:240,h:60,pad:1,why:'Formato 4:1, mesmo corte da direcional aérea.',mat:'ACM com impressão UV, ao lado do caixa.',
  r:()=>{const hh=t=>lb(t,1.8,'display:block;margin-bottom:'+c(1.2));const p=t=>tx(t,1.25,'display:block;margin-bottom:'+c(1.4));
   const rows=[['Até 1 hora',CT.firstHour],['Demais/'+H,CT.addHour],['Diária 12 '+H,CT.daily12],['Após 12 '+H,CT.after12],['Mensal carro',CT.monthlyCar],['Mensal moto',CT.monthlyMoto]];
   const col='display:flex;flex-direction:column;min-width:0;text-align:center';
@@ -1134,47 +1135,47 @@ const SIGNS=[
 {code:'G2',fam:'core',name:'Painel de vagas e lotado',w:120,h:40,est:1,mat:'Painel de LED ou placa giratória na entrada, ligado à contagem de vagas. Verde e vermelho do LED são funcionais.',
  vars:[{k:'st',label:'Estado',opts:[['livre','Vagas livres'],['lotado','Lotado']]}],
  r:v=>`<div class="sign bg-p" style="align-items:stretch;padding:${c(4)};gap:${c(4)}">${box(hl('P',20),1,3,'width:'+c(32))}${box(`<span class="d up led" style="${fs(10)};letter-spacing:.1em;color:${v.st==='lotado'?'var(--fx-led-r)':'var(--fx-led-g)'}">${v.st==='lotado'?'Lotado':'Vagas'}</span>`,1,3,'flex:1;background:#0B0F1F')}</div>`},
-{code:'G3',fam:'core',name:'Pague aqui',w:60,h:40,est:1,mat:'ACM ou adesivo, acima do caixa ou da máquina de autoatendimento.',
+{code:'G3',fam:'core',name:'Pague aqui',w:60,h:40,pad:1,why:'Placa padrão na horizontal (3:2).',mat:'ACM ou adesivo, acima do caixa ou da máquina de autoatendimento.',
  r:()=>`<div class="sign bg-p" style="flex-direction:column;padding:${c(3.5)} ${c(4)};gap:${c(1.8)}"><span class="rowc" style="gap:${c(3)}">${chip('ticket',9)}${hl('Pague aqui',3.6,'white-space:nowrap')}</span>${tx('Pague o ticket antes de voltar ao carro.',2.1)}<span style="display:flex;gap:${c(3)};margin-top:auto">${[['qr','Pix'],['card','Cartão'],['cash','Dinheiro']].map(([k,l])=>`<span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:${c(1)}">${ic(k,6.5)}${lb(l,1.7)}</span>`).join('')}</span></div>`},
-{code:'G4',fam:'core',name:'Direcional de pedestres',w:120,h:25,est:1,mat:'ACM dupla face. A moldura lilás separa a família de pedestres da sinalização dos carros.',
+{code:'G4',fam:'core',name:'Direcional de pedestres',w:120,h:30,pad:1,why:'Formato 4:1.',mat:'ACM dupla face. A moldura lilás separa a família de pedestres da sinalização dos carros.',
  vars:[{k:'dest',label:'Destino',opts:[['elevator','Elevadores'],['stairs','Escadas'],['ticket','Caixa'],['walk','Saída de pedestres']]},{k:'dir',label:'Seta',opts:DIRS}],
  r:v=>{const L={elevator:'Elevadores',stairs:'Escadas',ticket:'Caixa',walk:'Saída de pedestres'};return `<div class="sign bg-p" style="padding:${c(1.6)}">${box(`<span class="rowc" style="gap:${c(4)};width:100%;padding:0 ${c(3)}">${chip(v.dest,15)}<span style="flex:1;min-width:0">${lb(L[v.dest],5.2,'text-wrap:balance;display:block')}</span>${circ(v.dir,15)}</span>`,.9,3,'width:100%;height:100%')}</div>`}},
 {code:'G5',fam:'core',name:'Pilar · diagonal cheia',w:40,h:160,est:1,mat:'Pintura ou adesivo envelopando o pilar, de 1,60 m a 3,20 m do chão. A arte continua nas outras faces.',vars:PVARS('A','13','1'),r:v=>pillar(v)},
 {code:'G5b',fam:'core',name:'Pilar · X na base',w:40,h:160,est:1,mat:'Mesma instalação. Número no topo, X cruzado na base.',vars:PVARS('B','07','2'),r:v=>pillar(v)},
 {code:'G5c',fam:'core',name:'Pilar · perna cheia',w:40,h:160,est:1,mat:'Mesma instalação. Uma perna preenchida atravessa o pilar de borda a borda.',vars:PVARS('C','21','3'),r:v=>pillar(v)},
 {code:'G5d',fam:'core',name:'Pilar · ritmo',w:40,h:160,est:1,mat:'Mesma instalação. Pernas paralelas em ritmo, como faixas de velocidade.',vars:PVARS('D','04','4'),r:v=>pillar(v)},
-{code:'G6',fam:'core',name:'Vaga especial',w:50,h:70,est:1,mat:'Placa na cabeceira da vaga. O símbolo segue em azul oficial; texto e placa na identidade. Pintura do piso no modelo CONTRAN.',norma:1,
+{code:'G6',fam:'core',name:'Vaga especial',w:50,h:70,pad:1,why:'Série de mercado 50 × 70 cm, maior que a placa R-6b de estabelecimento da CET (45 × 65 cm).',mat:'Placa na cabeceira da vaga. O símbolo segue em azul oficial; texto e placa na identidade. Pintura do piso no modelo CONTRAN.',norma:1,
  vars:[{k:'t',label:'Tipo',opts:[['pcd','Pessoa com deficiência'],['idoso','Pessoa idosa']]}],
  r:v=>`<div class="sign bg-p" style="flex-direction:column;align-items:center;padding:${c(4)};gap:${c(2)};text-align:center"><span style="background:var(--fx-blue);color:#fff;border-radius:${c(2.5)};width:${c(20)};height:${c(20)};display:grid;place-items:center;flex:none;box-shadow:0 0 0 ${c(.5)} var(--s-outline)">${ic(v.t,14)}</span>${hl('Vaga<br>exclusiva',4.4,'line-height:1.15')}${lb(v.t==='pcd'?'Pessoa com<br>deficiência':'Pessoa idosa<br>60 anos ou mais',2.6)}${hr(1,'align-self:stretch;margin-inline:'+c(-4))}${tx('Uso obrigatório da credencial no painel do veículo',1.8)}</div>`},
-{code:'G7',fam:'core',name:'Vaga temática',w:50,h:70,est:1,mat:'Placa vertical na cabeceira da vaga, ACM com impressão UV.',
+{code:'G7',fam:'core',name:'Vaga temática',w:50,h:70,pad:1,why:'Mesma medida da placa de vaga reservada (50 × 70 cm).',mat:'Placa vertical na cabeceira da vaga, ACM com impressão UV.',
  vars:[{k:'t',label:'Tipo',opts:[['plug','Recarga elétrica'],['moto','Motos'],['bike','Bicicletas'],['cal','Mensalista'],['pregnant','Gestantes e crianças de colo'],['star','Reservado']]}],
  r:v=>{const T={plug:['Recarga elétrica','Use a vaga só durante a recarga'],moto:['Motos','Exclusiva para motos'],bike:['Bicicletas','Prenda a bicicleta no paraciclo'],cal:['Mensalista','Vaga com identificação do mensalista'],pregnant:['Gestantes','E pessoas com criança de colo'],star:['Reservado','Vaga reservada']}[v.t];
   return `<div class="sign bg-p" style="flex-direction:column;align-items:center;justify-content:center;padding:${c(5)} ${c(4)};gap:${c(3)};text-align:center">${chip(v.t,24)}${hl(T[0],4.4,'line-height:1.22')}${tx(T[1],2.4)}</div>`}},
-{code:'G8',fam:'core',name:'Número da vaga',w:46,h:22,est:1,mat:'Adesivo na parede ou pintura no piso.',
+{code:'G8',fam:'core',name:'Número da vaga',w:46,h:22,pad:1,why:'Acima do mínimo de 0,35 × 0,20 m da Res. CONTRAN 965/2022 para número de vaga.',mat:'Adesivo na parede ou pintura no piso.',
  vars:[{k:'z',label:'Setor',opts:[['A','A'],['B','B'],['C','C'],['D','D']]},{k:'n',label:'Número',type:'text',def:'012'}],
  r:v=>`<div class="sign bg-p" style="align-items:center;padding:${c(4)} ${c(5)};gap:${c(4)}"><span class="ac d" style="width:${c(13)};${fs(6.4)}">${esc(v.z)}</span><span style="flex:1;text-align:center">${hl(esc(v.n),7,'font-variant-numeric:tabular-nums')}</span></div>`},
-{code:'G9',fam:'core',name:'PARE',w:60,h:90,est:1,mat:'Placa R-1 oficial (película refletiva) montada na placa da marca. Na saída para a rua e em cruzamentos internos.',norma:1,
+{code:'G9',fam:'core',name:'PARE',w:80,h:120,pad:1,why:'Placa 2:3 na largura da chapa (1,22 m), para caber o PARE oficial com lado de 25 cm (mínimo do CONTRAN).',mat:'Placa R-1 oficial (película refletiva) montada na placa da marca. Na saída para a rua e em cruzamentos internos.',norma:1,
  vars:[{k:'t',label:'Texto de apoio',opts:[['saida','Pare antes de sair'],['cancela','Aguarde a cancela'],['cruz','Cruzamento interno']]}],
- r:v=>plaque(regStop(32),{saida:'Antes de<br>sair',cancela:'Aguarde a<br>cancela',cruz:'Cruzamento<br>interno'}[v.t],{saida:'Olhe os dois lados da rua',cancela:'Um veículo por vez',cruz:'Preferência de quem está à direita'}[v.t])},
-{code:'G10',fam:'core',name:'Velocidade máxima',w:60,h:90,est:1,mat:'Placa R-19 oficial montada na placa da marca. Na entrada e em cada rampa.',norma:1,
- r:()=>plaque(regSpeed(32),'Velocidade<br>máxima','Em todo o estacionamento')},
-{code:'G11',fam:'core',name:'Sentido proibido',w:60,h:90,est:1,mat:'Placa R-3 oficial montada na placa da marca. Na contramão de rampas e da saída.',norma:1,
- r:()=>plaque(regOneWay(36),'Contramão','Não entre por aqui')},
+ r:v=>plaque(regStop(61),{saida:'Antes de<br>sair',cancela:'Aguarde a<br>cancela',cruz:'Cruzamento<br>interno'}[v.t],{saida:'Olhe os dois lados da rua',cancela:'Um veículo por vez',cruz:'Preferência de quem está à direita'}[v.t])},
+{code:'G10',fam:'core',name:'Velocidade máxima',w:60,h:90,pad:1,why:'Placa média padrão (2:3) com a placa oficial de 40 cm de diâmetro (mínimo do CONTRAN).',mat:'Placa R-19 oficial montada na placa da marca. Na entrada e em cada rampa.',norma:1,
+ r:()=>plaque(regSpeed(40),'Velocidade<br>máxima','No estacionamento')},
+{code:'G11',fam:'core',name:'Sentido proibido',w:60,h:90,pad:1,why:'Placa média padrão (2:3) com a placa oficial de 40 cm de diâmetro (mínimo do CONTRAN).',mat:'Placa R-3 oficial montada na placa da marca. Na contramão de rampas e da saída.',norma:1,
+ r:()=>plaque(regOneWay(40),'Contramão','Não entre por aqui')},
 {code:'G12',fam:'core',name:'Saída de emergência',w:40,h:20,mat:'PVC fotoluminescente. Vem do projeto de incêndio (NBR 16820). Não redesenhar.',norma:1,
  vars:[{k:'dir',label:'Seta',opts:[['right','→ Direita'],['left','← Esquerda']]}],
  r:v=>`<div class="sign fxg" style="background:var(--fx-green);color:var(--fx-white);align-items:center;justify-content:center;padding:${c(2)} ${c(2.5)};gap:${c(2)};flex-direction:${v.dir==='left'?'row-reverse':'row'}">${ic('exit',9)}<span class="rf" style="${fs(3.5)}">SAÍDA</span><span class="ic" style="width:${c(6)};transform:rotate(${DEG[v.dir]}deg)">${I.arrowLine}</span></div>`},
-{code:'G13',fam:'core',name:'Ticket na cancela',w:60,h:80,est:1,mat:'ACM no totem da cancela, na altura da janela do motorista.',
+{code:'G13',fam:'core',name:'Ticket na cancela',w:60,h:90,pad:1,why:'Placa média padrão (2:3).',mat:'ACM no totem da cancela, na altura da janela do motorista.',
  vars:[{k:'t',label:'Cancela',opts:[['entrada','Entrada: retire o ticket'],['saida','Saída: insira o ticket']]}],
  r:v=>{const E=v.t==='entrada';return `<div class="sign bg-p" style="flex-direction:column;align-items:center;padding:${c(4.5)} ${c(4)} ${c(4)};gap:${c(2.4)};text-align:center">${chip('ticket',18)}${hl(E?'Retire<br>o ticket':'Insira<br>o ticket',5,'line-height:1.15')}${lb(E?'Aperte o botão e<br>aguarde a cancela':'Pague no caixa<br>antes de sair',2.5)}${hr(1.4,'align-self:stretch;margin-inline:'+c(-4))}<span style="margin-top:${c(1.6)}">${circ('down',13)}</span></div>`}},
-{code:'G14',fam:'core',name:'Proibido fumar',w:60,h:90,est:1,mat:'Placa de proibição montada na placa da marca. Em áreas fechadas, halls e escadas.',norma:1,
+{code:'G14',fam:'core',name:'Proibido fumar',w:60,h:90,pad:1,why:'Placa média padrão (2:3).',mat:'Placa de proibição montada na placa da marca. Em áreas fechadas, halls e escadas.',norma:1,
  r:()=>plaque(regNo(36,'smoke'),'Proibido<br>fumar','Ambiente fechado')},
-{code:'H1',fam:'digital',name:'Pague pelo celular',w:60,h:90,est:1,mat:'ACM ou adesivo nos halls de elevador, caixas e saídas de pedestre. QR leva ao pagamento do ticket.',
+{code:'H1',fam:'digital',name:'Pague pelo celular',w:60,h:90,pad:1,why:'Placa média padrão (2:3).',mat:'ACM ou adesivo nos halls de elevador, caixas e saídas de pedestre. QR leva ao pagamento do ticket.',
  r:()=>`<div class="sign bg-p" style="flex-direction:column;align-items:center;padding:${c(4.5)} ${c(4)} ${c(4)};gap:${c(2)};text-align:center">${ringI('celular',12)}${hl('Pague pelo<br>celular',4.4,'line-height:1.15')}${lb('Leia o QR, pague o ticket<br>e saia sem fila',2.5)}${qrBox(19)}${vfoot(7.5,4)}</div>`},
-{code:'H2',fam:'digital',name:'Formas de entrada',w:170,h:40,est:1,mat:'ACM na chegada da cancela, antes do motorista escolher a faixa.',
+{code:'H2',fam:'digital',name:'Formas de entrada',w:160,h:40,pad:1,why:'Formato 4:1.',mat:'ACM na chegada da cancela, antes do motorista escolher a faixa.',
  r:()=>{const it=(k,l)=>`<span style="display:flex;flex-direction:column;align-items:center;gap:${c(1.8)};flex:1">${ringI(k,15)}${lb(l,2.6,'text-align:center')}</span>`;return `<div class="sign bg-p" style="align-items:center;padding:${c(4)} ${c(5)};gap:${c(5)}"><span style="display:flex;flex-direction:column;gap:${c(1.6)};flex:none">${hl('Entrada',7)}${lb('Escolha como entrar',2.6)}</span>${bar(3)}${it('tag','Tag')}${it('placa','Leitura<br>de placa')}${it('ticket','Ticket')}</div>`}},
-{code:'H3',fam:'digital',name:'Seja mensalista',w:60,h:90,est:1,mat:'ACM ou adesivo na saída e nos halls. QR leva à contratação pelo app.',
+{code:'H3',fam:'digital',name:'Seja mensalista',w:60,h:90,pad:1,why:'Placa média padrão (2:3).',mat:'ACM ou adesivo na saída e nos halls. QR leva à contratação pelo app.',
  r:()=>`<div class="sign bg-p" style="flex-direction:column;align-items:center;padding:${c(4.5)} ${c(4)} ${c(4)};gap:${c(2)};text-align:center">${ringI('mensalista',12)}${hl('Seja<br>mensalista',4.4,'line-height:1.15')}${lb('Contrate pelo app<br>e entre sem ticket',2.3)}${qrBox(19)}${vfoot(7.5,4)}</div>`},
-{code:'H4',fam:'digital',name:'Serviços do estacionamento',w:190,h:40,est:1,mat:'ACM na entrada ou no hall principal. Mostra só os serviços que a unidade tem.',
+{code:'H4',fam:'digital',name:'Serviços do estacionamento',w:200,h:50,pad:1,why:'Formato 4:1.',mat:'ACM na entrada ou no hall principal. Mostra só os serviços que a unidade tem.',
  r:()=>{const it=(k,l)=>`<span style="display:flex;flex-direction:column;align-items:center;gap:${c(1.8)};flex:1;min-width:0">${ringI(k,14)}${lb(l,2.2,'text-align:center')}</span>`;return `<div class="sign bg-p" style="align-items:center;padding:${c(4)} ${c(6)} ${c(4)} ${c(5)};gap:${c(3.4)}"><span style="flex:none">${hl('Serviços',5.8)}</span>${bar(3)}${it('recarga','Recarga<br>elétrica')}${it('bike','Bicicletário')}${it('lavaRapido','Lava-rápido')}${it('manobrista','Manobrista')}${it('embarque','Embarque<br>app/táxi')}</div>`}},
 /* U · Unidade Amazônia (prancha "AMAZONIA todas as placas", medidas da prancha em escala 1:1) */
 {code:'U01',fam:'amz',name:'Entrada com altura máxima',w:300,h:30,qty:1,mat:'Faixa aérea de entrada.',r:()=>`<div class="sign bg-p" style="align-items:center;padding:0 ${c(6)};gap:${c(8)}">${circ('up',22)}<span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:${c(1.4)}">${hl('Entrada',10.5)}${lb('Altura máxima permitida: <span class="nu">2,10 m</span>',3)}</span><span class="rowc" style="gap:${c(3)}">${chip('carFront',20)}${spd(10,20)}</span></div>`},
@@ -1359,7 +1360,7 @@ function pricesHTML(def){const ks=PRICES[def.code];if(!ks)return '';const TXTK=[
 function itemHTML(def){const v=getV(def);return `<figure class="item" id="it-${def.code}" style="--wcm:${def.w};--k:${kOf(def).toFixed(3)}">
   <button type="button" data-zoom="${def.code}" aria-label="Ampliar ${esc(def.name)}"><div class="sw" style="${swv(def)}" data-sw="${def.code}">${def.r(v)}</div></button>
   <figcaption><span class="cap-top"><span class="code">${def.code}</span>${def.norma?'<span class="tag norma">tem norma</span>':''}${def.fam==='core'?'<span class="tag novo">novo</span>':''}</span>
-  <b>${esc(def.name)}</b><span class="dim">${m(def.w)} × ${m(def.h)} m${def.est?' · medida estimada':''}</span><span class="mat">${esc(def.mat)}</span>${varsHTML(def)}${pricesHTML(def)}</figcaption></figure>`}
+  <b>${esc(def.name)}</b><span class="dim">${m(def.w)} × ${m(def.h)} m${def.est?' · medida estimada':def.pad?' · medida padrão de mercado':''}</span>${def.why?`<span class="why">${esc(def.why)}</span>`:''}<span class="mat">${esc(def.mat)}</span>${varsHTML(def)}${pricesHTML(def)}</figcaption></figure>`}
 function buildBoard(){
   $('#board').innerHTML=FAM.map(f=>`<section class="sheet${f.extra?' extra':''}" id="${f.id}"><header><h2><span>${f.l}</span>${f.t}</h2><p>${f.d}</p></header><div class="row">${SIGNS.filter(s=>s.fam===f.id).map(itemHTML).join('')}</div></section>`).join('')+
   `<div class="stamp"><div><small>Projeto</small><strong>Comunicação visual · sinalização</strong></div><div><small>Marca</small><strong id="st-name">${esc(ID.name)}</strong></div><div><small>Fase</small><strong>v2 · identidade azul-marinho</strong></div><div><small>Data</small><strong>22/11/2026</strong></div><div><small>Placas</small><strong>${SIGNS.length}</strong></div></div>`;
@@ -1465,7 +1466,7 @@ function buildPdf(codes,extras){if(extras===undefined)extras=true;const old=docu
   SIGNS.filter(d=>!codes||codes.includes(d.code)).forEach(d=>{const k=Math.min(W/d.w,Hh/d.h);const v=getV(d);
     pages.push(`<section class="pg"><div class="pg-h"><b><span class="cd">${d.code}</span>${esc(d.name)}</b><span>${famT[d.fam]||''}</span></div>
       <div class="pg-b"><div class="sw" style="${swv(d)};--k:${k.toFixed(3)}">${d.r(v)}</div></div>
-      <div class="pg-f"><span><b>Medida:</b> ${m(d.w)} × ${m(d.h)} m${d.est?' (estimada)':''}</span><span><b>Camada:</b> ${lay(d)}</span><span style="flex:1;min-width:120mm"><b>Material e instalação:</b> ${esc(d.mat)}</span></div></section>`)});
+      <div class="pg-f"><span><b>Medida:</b> ${m(d.w)} × ${m(d.h)} m${d.est?' (estimada)':d.pad?' (padrão de mercado)':''}</span><span><b>Camada:</b> ${lay(d)}</span><span style="flex:1;min-width:120mm"><b>Material e instalação:</b> ${esc(d.mat)}</span></div></section>`)});
   const all=ICO_GROUPS.flatMap(g=>g.k.map(([k,l])=>({k,l,g:g.t,norma:!!ICO[k].plain})));
   const per=50,np=Math.ceil(all.length/per);
   for(let i=0;extras&&i<np;i++){const chunk=all.slice(i*per,(i+1)*per);
@@ -1599,7 +1600,7 @@ function paintEl(el,R0,stop,out,defs){const cs=getComputedStyle(el);if(cs.displa
   let clipG=false;if(el.parentElement!==stop&&!closeG&&(cs.overflow==='hidden'||cs.overflowX==='hidden')){const id='rec'+(++PATID);defs.push(`<clipPath id="${id}"><path d="${boxShape(cs,x,y,w,h,0)}"/></clipPath>`);out.push(`<g clip-path="url(#${id})">`);clipG=true}
   for(const n of el.childNodes){if(n.nodeType===3){if(n.data.trim())textPaths(n,cs,R0,stop,out)}else if(n.nodeType===1)paintEl(n,R0,stop,out,defs)}
   if(clipG)out.push('</g>')}
-const NOBLEED=['merch','mock'];
+const NOBLEED=['merch','mock'];let LASTCUT=null;
 const wantBleed=()=>{const cb=document.getElementById('x-bleed');return cb?cb.checked:true};
 async function signSVG(def,opt){opt=opt||{};await loadFonts();await (document.fonts&&document.fonts.ready);
   const k=Math.max(2,Math.min(8,2400/Math.max(def.w,def.h)));const host=document.createElement('div');host.style.cssText='position:fixed;left:-30000px;top:0;pointer-events:none';
@@ -1610,7 +1611,7 @@ async function signSVG(def,opt){opt=opt||{};await loadFonts();await (document.fo
   const print=!!opt.print&&!NOBLEED.includes(def.fam);const mm=W/(def.w*10);const b=print?3*mm:0;
   const rad=radii(cs,W,Hh);SIGNBOX={W,H:Hh,rad,b};paintEl(sign,R0,sign.parentElement,out,defs);SIGNBOX=null;host.remove();
   const ver=VER==='cobre'?'cobre':'azul-marinho';
-  if(!print){if(clip)defs.push(`<clipPath id="placa"><path d="${roundRect(0,0,W,Hh,rad)}"/></clipPath>`);
+  if(!print){LASTCUT=null;if(clip)defs.push(`<clipPath id="placa"><path d="${roundRect(0,0,W,Hh,rad)}"/></clipPath>`);
     return `<?xml version="1.0" encoding="UTF-8"?>\n<!-- ${def.code} ${def.name} · ${def.w} × ${def.h} cm · versão ${ver} · textos convertidos em curvas -->\n<svg xmlns="http://www.w3.org/2000/svg" width="${def.w*10}mm" height="${def.h*10}mm" viewBox="0 0 ${num(W)} ${num(Hh)}"><title>${esc(def.code+' '+def.name)}</title><defs>${defs.join('')}</defs><g${clip?' clip-path="url(#placa)"':''}>${out.join('')}</g></svg>`}
   /* arquivo de gráfica: arte estendida 3 mm além do corte, marcas de corte fora da sangria e uma linha de identificação */
   const big=Math.max(def.w,def.h)*10>5000;const kk=big?10:1;const off=Math.max(b,3*mm*kk),len=5*mm*kk,M=off+len+6*mm*kk,sw=.25*mm*kk;
@@ -1618,9 +1619,13 @@ async function signSVG(def,opt){opt=opt||{};await loadFonts();await (document.fo
   const L=(x1,y1,x2,y2)=>`M${num(x1)} ${num(y1)}L${num(x2)} ${num(y2)}`;
   const marks=[L(-off,0,-off-len,0),L(0,-off,0,-off-len),L(W+off,0,W+off+len,0),L(W,-off,W,-off-len),L(-off,Hh,-off-len,Hh),L(0,Hh+off,0,Hh+off+len),L(W+off,Hh,W+off+len,Hh),L(W,Hh+off,W,Hh+off+len)].join('');
   const rcm=Math.max(...rad)/mm/10;const fmt=v=>String(Math.round(v*10)/10).replace('.',',');
-  const info=`${def.code} · ${fmt(def.w)} × ${fmt(def.h)} cm${def.est?' (medida estimada)':''} · ${ver} · sangria 3 mm${rcm>.05?` · cantos R ${fmt(rcm)} cm`:''}${big?' · escala 1:10':''}`;
+  const info=`${def.code} · ${fmt(def.w)} × ${fmt(def.h)} cm${def.est?' (medida estimada)':''} · ${ver} · cores: manual ParX · sangria 3 mm${rcm>.05?` · cantos R ${fmt(rcm)} cm`:''}${big?' · escala 1:10':''}`;
   const f=OT.pj600||OT.pj800;let fs=2.2*mm*kk;const room=W+2*(off+len);const adv=f.getAdvanceWidth(info,fs);if(adv>room)fs*=room/adv;
   const tx=-off-len,ty=Hh+off+len+3.6*mm*kk;const label=`<path d="${f.getPath(info,tx,ty,fs).toPathData(3)}" fill="#000000"/>`;
+  const head=`<svg xmlns="http://www.w3.org/2000/svg" width="${num(def.w*10+2*M/mm)}mm" height="${num(def.h*10+2*M/mm)}mm" viewBox="${num(-M)} ${num(-M)} ${num(W+2*M)} ${num(Hh+2*M)}">`;
+  /* placa com canto arredondado: arquivo de corte (faca) com o mesmo enquadramento e as mesmas marcas */
+  LASTCUT=null;if(rad.some(v=>v>.01)){const info2=`${def.code} · LINHA DE CORTE (faca) · ${fmt(def.w)} × ${fmt(def.h)} cm${rcm>.05?` · cantos R ${fmt(rcm)} cm`:''} · não imprimir esta página`;let fs2=2.2*mm*kk;const a2=f.getAdvanceWidth(info2,fs2);if(a2>room)fs2*=room/a2;
+    LASTCUT={code:def.code,svg:`<?xml version="1.0" encoding="UTF-8"?>\n<!-- ${def.code} ${def.name} · linha de corte (faca) na medida final -->\n${head}<title>${esc(def.code+' linha de corte')}</title><g id="linha-de-corte"><path d="${roundRect(0,0,W,Hh,rad)}" fill="none" stroke="#EC008C" stroke-width="${num(sw*2)}"/></g><g id="marcas-de-corte"><path d="${marks}" fill="none" stroke="#000000" stroke-width="${num(sw)}"/><path d="${f.getPath(info2,tx,ty,fs2).toPathData(3)}" fill="#000000"/></g></svg>`}}
   return `<?xml version="1.0" encoding="UTF-8"?>\n<!-- ${def.code} ${def.name} · ${def.w} × ${def.h} cm · versão ${ver} · arquivo de gráfica: sangria de 3 mm e marcas de corte · textos convertidos em curvas -->\n<svg xmlns="http://www.w3.org/2000/svg" width="${num(def.w*10+2*M/mm)}mm" height="${num(def.h*10+2*M/mm)}mm" viewBox="${num(-M)} ${num(-M)} ${num(W+2*M)} ${num(Hh+2*M)}"><title>${esc(def.code+' '+def.name)}</title><defs>${defs.join('')}</defs><g clip-path="url(#sangria)">${out.join('')}</g><g id="marcas-de-corte"><path d="${marks}" fill="none" stroke="#000000" stroke-width="${num(sw)}"/>${label}</g></svg>`}
 const fileBase=def=>`ParX_${def.code}_${def.name.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/-+$/,'')}_${VER==='cobre'?'cobre':'azul'}`;
 async function saveFile(name,blob){try{const dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;if(dl){await dl.save({filename:name,data:blob});return}}catch(e){if(e&&e.code==='declined')return}
@@ -1629,7 +1634,10 @@ async function signPDF(def,svg){svg=svg||await signSVG(def,{print:wantBleed()});
   const big=Math.max(def.w,def.h)*10>5000;const scale=big?.1:1;const dim=a=>parseFloat((svg.match(new RegExp('<svg[^>]*\\s'+a+'="([\\d.]+)mm"'))||[])[1]);const wmm=(dim('width')||def.w*10)*scale,hmm=(dim('height')||def.h*10)*scale;
   const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:[wmm,hmm],orientation:wmm>hmm?'landscape':'portrait',compress:true});
   const holder=document.createElement('div');holder.style.cssText='position:fixed;left:-30000px;top:0';holder.innerHTML=svg.replace(/^<\?xml[^>]*>\s*/,'');document.body.appendChild(holder);
-  try{await doc.svg(holder.querySelector('svg'),{x:0,y:0,width:wmm,height:hmm})}finally{holder.remove()}
+  const cut=LASTCUT&&LASTCUT.code===def.code?LASTCUT.svg:null;
+  try{await doc.svg(holder.querySelector('svg'),{x:0,y:0,width:wmm,height:hmm});
+    if(cut){holder.innerHTML=cut.replace(/^<\?xml[^>]*>\s*(<!--[^]*?-->\s*)?/,'');doc.addPage([wmm,hmm],wmm>hmm?'landscape':'portrait');await doc.svg(holder.querySelector('svg'),{x:0,y:0,width:wmm,height:hmm})}}
+  finally{holder.remove()}
   doc.setProperties({title:def.code+' '+def.name,subject:big?'Escala 1:10':'Escala 1:1'});return{blob:doc.output('blob'),big}}
 window.__pdf=async code=>{const r=await signPDF(SIGNS.find(s=>s.code===code));return r};
 const fileName=(def,ext,big,print)=>fileBase(def)+(big?'_escala-1-10':'')+(print&&!NOBLEED.includes(def.fam)?'_sangria-3mm':'')+(def.est?'_MEDIDA-ESTIMADA':'')+'.'+ext;
@@ -1682,6 +1690,7 @@ async function buildUnitZip(say){const list=SIGNS.filter(s=>ZIP_FAM.includes(s.f
       `${list.length} placas em PDF vetorial, textos em curvas, em tamanho real${big1.length?' (as acima de 5 m em escala 1:10)':''}.`,
       print?'Cada arquivo tem sangria de 3 mm e marcas de corte. A linha embaixo da placa traz código, medida, cor e o raio dos cantos quando a placa é arredondada.':'Arquivos sem sangria: o tamanho da página é o tamanho final da placa.',
       'Material e instalação de cada placa estão no site, embaixo da placa.',
+      ...(print?['Placas com canto arredondado têm uma 2ª página no PDF: a linha de corte (faca), na medida final, alinhada pelas mesmas marcas. Essa página não é impressa; serve para a fresa ou o plotter de recorte.']:[]),
       ...(big1.length?['','Em escala 1:10 (ampliar 10 vezes na produção):',...big1.map(x=>'- '+x)]:[]),
       ...(est.length?['','MEDIDA ESTIMADA: confirmar no local antes de produzir:',...est.map(x=>'- '+x)]:[]),
       ...(()=>{const ch=[...SHEETK].filter(k=>k in CT0&&String(CT[k]??'')!==String(sheetVal(k)??''));return ch.length?['','Valores mudados no site (diferentes da planilha):',...ch.map(k=>`- ${(CTLABEL&&CTLABEL[k])||k}: ${String(CT[k]).replace(/\n/g,' / ')} (planilha: ${String(sheetVal(k)??'').replace(/\n/g,' / ')})`)]:[]})()].join('\r\n');
