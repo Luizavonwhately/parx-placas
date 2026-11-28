@@ -7,7 +7,9 @@
  * - Procura a linha pela coluna "unidade" e grava só as colunas recebidas.
  * - Com criar: true e unidade nova, adiciona uma linha no fim.
  * - Os valores entram como texto, para "15,00" continuar "15,00".
+ * Funciona colado tanto dentro da planilha quanto em script.google.com.
  */
+var PLANILHA_ID = '1B9ujnAY7kFyqVDOvzl-nl-s7c1r5moM8kTcQjR9mzdM';
 function doPost(e) {
   var lock = LockService.getScriptLock();
   lock.waitLock(15000);
@@ -16,7 +18,7 @@ function doPost(e) {
     var nome = String(d.unidade || '').trim();
     if (!nome) return saida({ ok: false, erro: 'Falta o nome da unidade.' });
 
-    var aba = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+    var aba = SpreadsheetApp.openById(PLANILHA_ID).getSheets()[0];
     var dados = aba.getDataRange().getDisplayValues();
     var cab = dados[0].map(function (h) { return normaliza(h); });
     var colUnidade = cab.indexOf('unidade');
