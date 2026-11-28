@@ -20,7 +20,7 @@ Os valores vêm da planilha **ParX - Planilha das unidades (site de placas)**, n
 - Não renomeie nem apague as colunas da primeira linha.
 - O site lê a planilha toda vez que a página é aberta. Mudou a planilha, recarregue o site.
 
-A planilha está compartilhada como "qualquer pessoa com o link pode ver", porque o site precisa ler os valores. Não coloque nela nada além do que vai nas placas.
+A planilha está compartilhada como "qualquer pessoa com o link pode editar". Quem tiver o link cadastra e muda unidades sem pedir acesso, então o link deve circular só dentro da equipe. Se algum valor aparecer errado, confira em Arquivo > Histórico de versões. Não coloque na planilha nada além do que vai nas placas.
 
 ## Trocar a planilha
 Em `index.html`, na linha `window.PARX_SITE = { sheet: "..." }`, o link segue o formato
