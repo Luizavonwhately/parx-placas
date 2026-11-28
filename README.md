@@ -1,0 +1,30 @@
+# Placas ParX
+
+Site com o kit de sinalização da ParX. A equipe escolhe a unidade, confere as placas e baixa os arquivos para a gráfica.
+
+## Usar
+1. Abra o site e escolha a unidade e a cor (azul-marinho ou cobre).
+2. Confira as placas. Preços, horários e nomes vêm da planilha da operação.
+3. Ajuste o que é de cada placa (seta, destino, setor) nos seletores embaixo dela.
+4. Clique em **Baixar PDF** na placa, ou em **Baixar as placas da unidade (.zip)** para levar todas de uma vez.
+   - O PDF sai em tamanho real, vetorial, com sangria de 3 mm e marcas de corte. Placas acima de 5 m saem em escala 1:10.
+   - Para um arquivo sem sangria, desmarque **Sangria de 3 mm e marcas de corte** antes de baixar.
+   - O SVG é para quem precisa editar o arquivo.
+5. Mande para a gráfica com o código, a medida e o material escritos embaixo da placa. Onde aparece **medida estimada**, confirme a medida no local antes de produzir (o nome do arquivo também avisa: `MEDIDA-ESTIMADA`).
+
+## Mudar preços, horários ou nome do edifício
+Os valores vêm da planilha **ParX - Planilha das unidades (site de placas)**, no Google Drive.
+- Cada linha é uma unidade. A primeira coluna (`unidade`) é o nome que aparece na lista do site.
+- Preço pode ser digitado como `15`, `15,00` ou `R$ 15,00`: o site mostra sempre `15,00`.
+- Em `horario`, `saida_destino_1` e `seguro`, use ` | ` para quebrar linha.
+- Não renomeie nem apague as colunas da primeira linha.
+- O site lê a planilha toda vez que a página é aberta. Mudou a planilha, recarregue o site.
+
+A planilha está compartilhada como "qualquer pessoa com o link pode ver", porque o site precisa ler os valores. Não coloque nela nada além do que vai nas placas.
+
+## Trocar a planilha
+Em `index.html`, na linha `window.PARX_SITE = { sheet: "..." }`, o link segue o formato
+`https://docs.google.com/spreadsheets/d/ID_DA_PLANILHA/export?format=csv`.
+
+## Atualizar o site
+Substitua `index.html` no repositório. O GitHub Pages publica em cerca de um minuto.
