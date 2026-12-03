@@ -184,6 +184,8 @@ body.site .panel,body.site #ajustes,body.site #share-st,body.site .layers,body.s
 .unitbar .btn-main{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .howto{margin:14px 0 0;padding-left:18px;max-width:72ch;color:var(--fg);display:flex;flex-direction:column;gap:4px}
 .pdfbtn{margin-top:8px;align-self:flex-start}
+.aibox{margin:16px 0 0;max-width:1100px;border:1px solid var(--line);border-radius:8px;padding:12px 14px}.aibox h3{margin:0 0 4px;font-size:15px}.aibox p{margin:0 0 10px;font-size:13px}
+.aigrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}.aiitem{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:6px;padding:9px 11px;text-decoration:none;color:var(--fg);font-size:13px}.aiitem:hover{border-color:var(--fg)}.aiitem span{color:var(--muted);font-size:12px}
 .adj{margin-top:8px;border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:13px}.adj summary{cursor:pointer;font-weight:700;font-size:12.5px}
 .adj-dims{display:flex;gap:10px;margin:8px 0 4px}.adj-dims label,.adj-tx label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted);flex:1}
 .adj input{border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:5px;padding:6px 8px;font:inherit;font-size:13px;width:100%}
@@ -222,7 +224,8 @@ body.site [data-price].changed{border-color:#C98A2E;box-shadow:inset 3px 0 0 #C9
 .ictile figcaption{font-size:12px;font-weight:600;line-height:1.25}
 .reg g[mask],.fxi g[mask],.fxg g[mask]{display:none}
 .fshape text,.fshape .gap{display:none}
-.ftext *:not(text):not(g):not(.gap){display:none}
+.ftext *:not(text):not(g):not(.gap):not(.ontop){display:none}
+.fshape .ontop{display:none}
 
 /* ======== modo PDF (?pdf=1) ======== */
 @page{size:A4 landscape;margin:0}
@@ -611,7 +614,8 @@ const HORN=PG('M4 9.5h3.5L13 5v14l-5.5-4.5H4z')+'<path d="M16 9l1.5 3-1.5 3M18.6
 const inRing=(inner,sc=.58)=>`<circle cx="12" cy="12" r="10.2"/><g transform="translate(12 12) scale(${sc}) translate(-12 -12)" style="stroke-width:${(SW/sc*.92).toFixed(2)}">${inner}</g>`;
 const NO=inner=>inRing(inner,.55)+'<path d="M4.8 4.8 19.2 19.2"/>';
 const ICO={
- seta:{d:BAI(12,12,0,.95)},
+ setaProibida:{d:BAI(12,12,-90,1)+'<path class="gap" d="M4.4 19.6 19.6 4.4" style="stroke:var(--icbg,var(--s-primary))" stroke-width="4" stroke-linecap="round"/>'+'<path class="ontop" fill="currentColor" stroke="currentColor" stroke-width=".3" stroke-linejoin="round" d="M3.6 18.4 18.4 3.6a1.13 1.13 0 0 1 1.6 0l.4.4a1.13 1.13 0 0 1 0 1.6L5.6 20.4a1.13 1.13 0 0 1-1.6 0l-.4-.4a1.13 1.13 0 0 1 0-1.6z"/>'},
+  seta:{d:BAI(12,12,0,.95)},
  celular:{d:PG('M7 2.5h10v19H7zM8.6 4.8h6.8v12H8.6zM11 18.4h2v1.4h-2z')},
  placa:{d:PG('M2.5 7.5h19v9h-19zM4 9h16v6H4z')+PG('M5.4 10.6h2.6v2.8H5.4zM9.4 10.6h2v2.8h-2zM13 10.6h5.6v1.2H13zM13 12.2h5.6v1.2H13z')+seg(5,3.4,5,7.4,1.6)+seg(19,3.4,19,7.4,1.6)},
  setaAnel:{ring:1,d:'<circle cx="12" cy="12" r="10.2"/>'+BAI(12,12,0,.62)},
@@ -699,7 +703,7 @@ const ICO={
  tea:{plain:1,d:'<path d="M12 9.5C9.5 6 6 7 6 9.8c0 2.4 3 4.7 6 8.7 3-4 6-6.3 6-8.7C18 7 14.5 6 12 9.5zM9.5 14.6 7 20.5M14.5 14.6l2.5 5.9"/>'}
 };
 const ICO_GROUPS=[
- {t:'Circulação de veículos',d:'Setas, rampas e fluxo. Toda seta usa o desenho da seta da marca.',k:[['seta','Seta'],['setaAnel','Seta em anel'],['retorno','Retorno'],['maoDupla','Mão dupla'],['sobeDesce','Sobe e desce de piso'],['rampaSobe','Rampa de subida'],['rampaDesce','Rampa de descida'],['curva','Curva'],['direita','Mantenha a direita'],['alturaMax','Altura máxima'],['entrada','Entrada (cancela)'],['saidaVeiculo','Saída de veículos'],['cancela','Cancela'],['vaga','Vagas / P'],['lotado','Lotado'],['indicador','Indicador de vaga']]},
+ {t:'Circulação de veículos',d:'Setas, rampas e fluxo. Toda seta usa o desenho da seta da marca.',k:[['seta','Seta'],['setaAnel','Seta em anel'],['retorno','Retorno'],['maoDupla','Mão dupla'],['setaProibida','Sentido proibido'],['sobeDesce','Sobe e desce de piso'],['rampaSobe','Rampa de subida'],['rampaDesce','Rampa de descida'],['curva','Curva'],['direita','Mantenha a direita'],['alturaMax','Altura máxima'],['entrada','Entrada (cancela)'],['saidaVeiculo','Saída de veículos'],['cancela','Cancela'],['vaga','Vagas / P'],['lotado','Lotado'],['indicador','Indicador de vaga']]},
  {t:'Tipos de vaga e serviços do carro',d:'',k:[['carro','Carro'],['moto','Moto'],['bike','Bicicleta'],['caminhao','Carga e descarga'],['recarga','Recarga elétrica'],['mensalista','Mensalista'],['reservado','Reservado'],['visitante','Avulso (por hora)'],['embarque','Embarque e desembarque'],['manobrista','Manobrista / valet'],['lavaRapido','Lava-rápido'],['gestante','Gestante']]},
  {t:'Conduta',d:'Lembretes de comportamento dentro da garagem.',k:[['velocidade','Velocidade'],['farol','Farol aceso'],['pedestre','Pedestre'],['cinto','Cinto'],['camera','Área monitorada'],['motor','Desligue o motor'],['trave','Trave o carro'],['criancas','Crianças e animais'],['valor','Objetos de valor'],['buzina','Buzina']]},
  {t:'Pagamento e atendimento',d:'',k:[['ticket','Ticket'],['pix','Pix / QR'],['cartao','Cartão'],['dinheiro','Dinheiro'],['tag','Tag'],['totem','Autoatendimento'],['interfone','Interfone / ajuda'],['relogio','Horário'],['tolerancia','Tolerância'],['info','Informação'],['sac','SAC / telefone'],['wifi','Wi-Fi']]},
@@ -714,6 +718,8 @@ function icoSVG(k,ring){const o=ICO[k];if(!o)return '';const vb=o.vb||'0 0 24 24
   const stripes='';
   return `<svg viewBox="${vb}" fill="none" stroke="currentColor" stroke-width="${SW}" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="6" aria-hidden="true"><g class="fshape" filter="url(#soft)">${body}</g><g class="ftext">${body}</g></svg>`}
 window.__ico=(k)=>icoSVG(k);
+window.__iconSet=()=>({sw:SW,groups:ICO_GROUPS.map(g=>({t:g.t,k:g.k.map(([k,l])=>({k,l,solto:icoSVG(k,false),anel:icoSVG(k,true)}))}))});
+window.__signList=()=>SIGNS.filter(d=>/^[A-H]/.test(d.code)&&['fachada','precos','aereas','piso','avisos','servicos','core','digital'].includes(d.fam)).map(d=>({code:d.code,name:d.name,fam:d.fam,w:d.w,h:d.h}));
 function buildIcons(){const host=$('#ico-groups');if(!host)return;let n=0;
   host.innerHTML=ICO_GROUPS.map(g=>`<div class="icgroup"><div class="ichead"><h3>${g.t}</h3>${g.tag?`<span class="tag">${g.tag}</span>`:''}</div>${g.d?`<p>${g.d}</p>`:''}<div class="icgrid">${g.k.map(([k,l])=>{n++;return `<figure class="ictile"><div class="icbox${ICO[k].plain?' plain':''}">${icoSVG(k,ICO_RING)}</div><figcaption>${l}</figcaption></figure>`}).join('')}</div></div>`).join('');
   $('#ico-count').textContent=n+' ícones';
@@ -1594,7 +1600,19 @@ function boxShape(cs,x,y,w,h,grow){const cp=cs.clipPath;if(cp&&cp.startsWith('po
 function bleedHit(x,y,w,h){if(!SIGNBOX||!SIGNBOX.b)return null;const{W,H}=SIGNBOX,e=.6;const t=[y<=e,x+w>=W-e,y+h>=H-e,x<=e];return t.some(Boolean)?t:null}
 let PATID=0;
 function stripePattern(bg,defs){const m=bg.match(/repeating-linear-gradient\(([-\d.]+)deg,\s*(rgba?\([^)]+\))\s+0px,\s*\2\s+([\d.]+)px,\s*(rgba?\([^)]+\))\s+[\d.]+px,\s*\4\s+([\d.]+)px\)/);if(!m)return null;const id='zebra'+(++PATID),a=+m[1],w1=+m[3],w2=+m[5];defs.push(`<pattern id="${id}" patternUnits="userSpaceOnUse" width="${num(w2)}" height="${num(w2)}" patternTransform="rotate(${num(a+90)})"><rect width="${num(w2)}" height="${num(w2)}" fill="${col(m[4])}"/><rect width="${num(w1)}" height="${num(w2)}" fill="${col(m[2])}"/></pattern>`);return `url(#${id})`}
-function textPaths(node,cs,R0,stop,out){const f=pickFont(cs);if(!f)return;const up=cs.textTransform==='uppercase';const fs=parseFloat(cs.fontSize),sc=fs/f.unitsPerEm;const asc=f.tables.hhea.ascender*sc,desc=-f.tables.hhea.descender*sc;
+/* exportação com texto vivo (para o Illustrator): uma linha de texto por baseline, na fonte instalada, com o contorno numa cópia atrás */
+let LIVE=false;
+function psName(cs){const fam=cs.fontFamily.toLowerCase(),w=+cs.fontWeight||400;if(/helvetica|arial|arimo/.test(fam)&&!/jakarta/.test(fam.split(',')[0]))return 'Arial-BoldMT';return w>=760?'PlusJakartaSans-ExtraBold':w>=650?'PlusJakartaSans-Bold':w>=550?'PlusJakartaSans-SemiBold':'PlusJakartaSans-Medium'}
+function textLive(node,cs,R0,stop,out,f){const up=cs.textTransform==='uppercase';const fs=parseFloat(cs.fontSize),sc=fs/f.unitsPerEm;const asc=f.tables.hhea.ascender*sc,desc=-f.tables.hhea.descender*sc;
+  const rg=document.createRange();const t=node.data;const lines={};
+  for(let i=0;i<t.length;i++){let ch=t[i];if(up)ch=ch.toLocaleUpperCase('pt-BR');rg.setStart(node,i);rg.setEnd(node,i+1);const r=rg.getClientRects()[0];if(!r||!r.width)continue;
+    const cy=r.top+r.height/2-R0.top;const base=cy-r.height/2+asc+(r.height-(asc+desc))/2;const k=Math.round(base*4)/4;const L=lines[k]||(lines[k]={base,x:r.left-R0.left,s:''});L.s+=ch}
+  const ls=parseFloat(cs.letterSpacing)||0;const sw=parseFloat(cs.webkitTextStrokeWidth)||0;const fill=col(cs.color),stc=col(cs.webkitTextStrokeColor);const fam=psName(cs);
+  Object.values(lines).forEach(L=>{const txt=esc(L.s.replace(/\s+$/,''));if(!txt.trim())return;const at=`x="${num(L.x)}" y="${num(L.base)}" font-family="${fam}" font-size="${num(fs)}"${ls?` letter-spacing="${num(ls)}"`:''} xml:space="preserve"`;
+    if(sw>0&&stc!=='none')out.push(`<text ${at} fill="${stc}" stroke="${stc}" stroke-width="${num(sw)}" stroke-linejoin="round">${txt}</text>`);
+    out.push(`<text ${at} fill="${fill}">${txt}</text>`)})}
+function textPaths(node,cs,R0,stop,out){const f=pickFont(cs);if(!f)return;
+  if(LIVE){const m=linM(node.parentElement,stop);if(Math.abs(m.b)<1e-4&&!(cs.writingMode&&cs.writingMode.startsWith('vertical')))return textLive(node,cs,R0,stop,out,f)}const up=cs.textTransform==='uppercase';const fs=parseFloat(cs.fontSize),sc=fs/f.unitsPerEm;const asc=f.tables.hhea.ascender*sc,desc=-f.tables.hhea.descender*sc;
   const el=node.parentElement;const m=linM(el,stop);let ang=Math.atan2(m.b,m.a);if(cs.writingMode&&cs.writingMode.startsWith('vertical'))ang+=Math.PI/2;
   const ca=Math.cos(ang),sa=Math.sin(ang),rot=Math.abs(sa)>.5;let d='';const rg=document.createRange();const t=node.data;
   for(let i=0;i<t.length;i++){let ch=t[i];if(/\s/.test(ch))continue;if(up)ch=ch.toLocaleUpperCase('pt-BR');rg.setStart(node,i);rg.setEnd(node,i+1);const r=rg.getClientRects()[0];if(!r||!r.width)continue;
@@ -1683,6 +1701,7 @@ async function exportSign(code,fmt,btn){const def=SIGNS.find(s=>s.code===code);i
     if(btn)btn.textContent='Pronto'}catch(e){console.error(e);if(btn)btn.textContent='Não deu certo, tente de novo'}
   finally{if(btn)setTimeout(()=>{btn.disabled=false;btn.textContent=old},2200)}}
 window.__svg=(code,print)=>signSVG(SIGNS.find(s=>s.code===code),{print:!!print});
+window.__svgLive=async code=>{LIVE=true;try{return await signSVG(SIGNS.find(s=>s.code===code),{print:false})}finally{LIVE=false}};
 window.__pdfp=async(code,print)=>{const d=SIGNS.find(s=>s.code===code);return signPDF(d,await signSVG(d,{print:!!print}))};
 function addExportButtons(){document.querySelectorAll('#board .item').forEach(f=>{if(f.querySelector('.xbtns'))return;const code=f.id.replace('it-','');const d=document.createElement('div');d.className='xbtns';d.innerHTML=`<button type="button" class="btn" data-x="pdf" data-code-x="${code}">Baixar PDF</button><button type="button" class="btn" data-x="svg" data-code-x="${code}">Baixar SVG</button>`;f.querySelector('figcaption').appendChild(d)})}
 document.getElementById('board').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;e.stopPropagation();exportSign(b.dataset.codeX,b.dataset.x,b)},true);
@@ -1845,6 +1864,9 @@ function initSite(cfg){document.body.classList.add('site');document.title='Placa
   const bar=document.createElement('div');bar.className='unitbar';bar.innerHTML='<label for="unit-sel">Unidade</label><select id="unit-sel"></select><button class="btn btn-main" id="pdf-all" type="button">Baixar as placas da unidade (.zip)</button><label class="xopt"><input type="checkbox" id="x-bleed" checked> Sangria de 3 mm e marcas de corte</label><span id="sheet-st" class="dim" role="status"></span>';
   const tabs=$('.vtabs');tabs.after(bar);
   const how=document.createElement('ol');how.className='howto';how.innerHTML='<li>Escolha a unidade e a cor (azul-marinho ou cobre).</li><li>Confira as placas. Preços, horários e nomes vêm da planilha da operação. '+(cfg.write?'Dá para mudar aqui no site ou na planilha: um atualiza o outro.':'Dá para mudar aqui no site para baixar o arquivo; para ficar salvo para todos, mude também na planilha.')+'</li><li>Ajuste o que é de cada placa (seta, destino, setor) nos seletores embaixo dela. Em <b>Medida e textos</b> dá para mudar a largura, a altura e qualquer texto da placa (por exemplo, Saída por Entrada).</li><li>Clique em <b>Baixar PDF</b> na placa, ou em <b>Baixar as placas da unidade</b> para levar todas num .zip. O PDF sai em tamanho real, com sangria de 3 mm e marcas de corte; placas acima de 5 m saem em escala 1:10. O SVG é para quem precisa editar o arquivo.</li><li>Mande para a gráfica com o código, a medida e o material escritos embaixo da placa. Onde aparece <b>medida estimada</b>, confirme a medida no local antes de produzir.</li>';bar.after(how);
+  /* arquivos de Illustrator para editar e criar placas fora do site */
+  const ai=document.createElement('div');ai.className='aibox';const AIF=[['ParX-01-Marca-regras-e-modelos.ai','01 · Marca, regras e modelos','Regras, cores, logo, X, setas e 4 modelos em tamanho real'],['ParX-02-Iconografia.ai','02 · Iconografia','Todos os ícones em vetor, soltos e em anel'],['ParX-03-Placas-externas.ai','03 · Placas externas','Fachada e totens, nas duas cores'],['ParX-04-Placas-internas.ai','04 · Placas internas','Preços, aéreas, piso, avisos, serviços e horizontais'],['LEIA-ME.txt','Como usar os arquivos','Leia antes de abrir']];
+  ai.innerHTML='<h3>Arquivos de Illustrator</h3><p class="dim">Para editar e criar placas fora do site. Textos editáveis em Plus Jakarta Sans e as cores da marca na paleta Amostras.</p><div class="aigrid">'+AIF.map(([f,t,d])=>`<a class="aiitem" href="illustrator/${f}" download><b>${t}</b><span>${d}</span></a>`).join('')+'</div>';how.after(ai);
   $('#unit-sel').addEventListener('change',e=>setUnit(+e.target.value));
   $('#pdf-all').addEventListener('click',e=>exportUnitZip(e.currentTarget));
   WRITE=cfg.write||'';

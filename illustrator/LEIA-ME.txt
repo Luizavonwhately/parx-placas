@@ -1,0 +1,21 @@
+Arquivos de Illustrator · Sistema de sinalização ParX
+
+Abra só o arquivo de que precisa. Todos usam a fonte Plus Jakarta Sans (precisa estar instalada) e trazem as 5 cores da marca como cores especiais na paleta Amostras.
+
+01 · Marca, regras e modelos
+  Regras de desenho (letra, espaçamento, entrelinha, contorno, cantos), cores com Pantone/CMYK/RAL, logo horizontal e vertical, X da marca, setas e 4 modelos em tamanho real com texto editável (parede vertical, parede horizontal, aérea e totem). Comece por aqui.
+
+02 · Iconografia
+  Os 84 ícones do sistema em vetor, cada um solto e em anel, separados por grupo (circulação, pagamento, serviços etc.). Para trocar a cor: selecionar > Editar > Editar cores > Recolorir arte.
+
+03 · Placas externas
+  Fachada e totens (família A), nas versões azul-marinho e cobre, com texto editável.
+
+04 · Placas internas
+  Preços, direcionais aéreas, piso e pilares, avisos, serviços, complementares e digitais, incluindo as versões horizontais e as placas de preço único, nas duas cores, com texto editável.
+
+Escala: nos arquivos 03 e 04 as placas estão em 1:10 (1 mm no arquivo = 1 cm na placa) para o arquivo ficar leve. Cada prancha tem o código e a medida real no nome. Para produzir, amplie 1000% ou use o arquivo em tamanho real que o site gera.
+
+Texto editável: o contorno de cada título é uma cópia do texto logo atrás dele. Ao trocar um título, troque o texto nas duas cópias. Antes de mandar para a gráfica: Tipo > Criar contornos, sangria de 3 mm e marcas de corte.
+
+Placas novas: copie a prancha mais parecida, ajuste a medida (Ferramenta Prancheta) e siga as regras do arquivo 01.
