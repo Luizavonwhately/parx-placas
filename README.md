@@ -28,7 +28,13 @@ Os campos de valor (preço, horário, altura livre, nome do edifício…) podem 
 - O botão **Nova unidade** cria uma linha nova na planilha com os valores que estão na tela.
 - Se a gravação falhar, o campo fica marcado em laranja e o valor vale só naquela tela. O botão **Voltar ao valor da planilha** desfaz.
 
-### Ligar o site à planilha para gravar (uma vez só)
+#
+
+## Medida e textos de cada placa
+Embaixo de cada placa, em **Medida e textos**, dá para mudar a largura, a altura e qualquer texto (por exemplo, Saída por Entrada). A placa e o arquivo baixado mudam na hora. Se algo deixar de caber, aparece um aviso. **Voltar ao padrão** desfaz.
+Esses ajustes ficam salvos na planilha, por unidade, na coluna **ajustes**. Se a coluna não existir, crie-a na primeira linha da planilha (escreva `ajustes` na primeira célula vazia do cabeçalho); até lá, os ajustes ficam só no navegador de quem fez.
+
+## Ligar o site à planilha para gravar (uma vez só)
 1. Na planilha: **Extensões > Apps Script**.
 2. Apague o que estiver no editor, cole o conteúdo de `apps-script.gs` e salve.
 3. **Implantar > Nova implantação** > tipo **App da Web**. Executar como: **eu**. Quem pode acessar: **qualquer pessoa**. Implantar e autorizar.
