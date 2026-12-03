@@ -46,3 +46,9 @@ Em `index.html`, na linha `window.PARX_SITE = { sheet: "..." }`, o link segue o 
 
 ## Atualizar o site
 Substitua `index.html` no repositório. O GitHub Pages publica em cerca de um minuto.
+
+## Ir e voltar entre site e planilha
+- No site: o botão **Abrir a planilha ↗**, ao lado da lista de unidades, abre a planilha na linha da unidade escolhida.
+- Na planilha: o menu **ParX** tem "Abrir o site das placas" e "Abrir esta unidade no site" (clique numa célula da linha da unidade antes). A coluna **abrir_no_site** traz um link por unidade.
+- O endereço do site com `?unidade=Nome da unidade` abre direto naquela unidade. Dá para copiar e mandar.
+Para o menu e a coluna aparecerem, o código de `apps-script.gs` precisa estar colado no Apps Script da planilha (Extensões > Apps Script). Não precisa implantar de novo.

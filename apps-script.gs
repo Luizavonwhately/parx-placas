@@ -63,3 +63,43 @@ function normaliza(h) {
 function saida(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 }
+
+/* ======== ligação da planilha com o site ========
+   Menu "ParX" na planilha e coluna "abrir_no_site" com um link por unidade.
+   Funciona quando este script está dentro da planilha (Extensões > Apps Script). */
+var SITE_URL = 'https://luizavonwhately.github.io/parx-placas/';
+
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('ParX')
+    .addItem('Abrir o site das placas', 'abrirSite')
+    .addItem('Abrir esta unidade no site', 'abrirUnidade')
+    .addSeparator()
+    .addItem('Criar/atualizar links do site', 'instalarLinks')
+    .addToUi();
+  try { instalarLinks(); } catch (e) {}
+}
+
+function instalarLinks() {
+  var aba = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  var ultima = aba.getLastColumn();
+  var cab = aba.getRange(1, 1, 1, ultima).getValues()[0].map(function (h) { return normaliza(h); });
+  var c = cab.indexOf('abrir_no_site');
+  if (c < 0) c = ultima; // nova coluna no fim
+  aba.getRange(1, c + 1).setFormula('={"abrir_no_site";ARRAYFORMULA(IF(A2:A="","",HYPERLINK("' + SITE_URL + '?unidade="&ENCODEURL(A2:A),"Abrir no site ↗")))}');
+}
+
+function abrirSite() { abrirUrl(SITE_URL, 'Abrindo o site das placas…'); }
+
+function abrirUnidade() {
+  var aba = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var linha = aba.getActiveCell().getRow();
+  if (linha < 2) { SpreadsheetApp.getUi().alert('Clique numa célula da linha da unidade e tente de novo.'); return; }
+  var nome = String(aba.getRange(linha, 1).getValue()).trim();
+  if (!nome) { SpreadsheetApp.getUi().alert('Essa linha não tem nome de unidade na coluna A.'); return; }
+  abrirUrl(SITE_URL + '?unidade=' + encodeURIComponent(nome), 'Abrindo ' + nome + ' no site…');
+}
+
+function abrirUrl(url, msg) {
+  var html = HtmlService.createHtmlOutput('<p style="font-family:sans-serif">' + msg + ' <a href="' + url + '" target="_blank">Se não abrir, clique aqui.</a></p><script>window.open(' + JSON.stringify(url) + ',"_blank");setTimeout(function(){google.script.host.close()},1500);</script>').setWidth(360).setHeight(90);
+  SpreadsheetApp.getUi().showModalDialog(html, 'Site das placas ParX');
+}
